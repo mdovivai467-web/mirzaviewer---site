@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://mdovivai467-web.github.io/mirzaviewer---site/sitemap.xml
