@@ -38,6 +38,7 @@
   </header>
 
   <main class="container page-shell">
+    <!-- Public Sign-In Card (Anyone can sign in; no admin info or email exposed) -->
     <section id="accountLoginCard" class="card card-static auth-hero-card">
       <div>
         <span class="pill" data-en="MIRZAVIEWER ACCOUNT" data-bn="MIRZAVIEWER অ্যাকাউন্ট">MIRZAVIEWER ACCOUNT</span>
@@ -56,6 +57,7 @@
       </div>
     </section>
 
+    <!-- Authenticated User Portal -->
     <section id="accountPortal" class="hidden">
       <div class="card card-static topbar-card">
         <div>
@@ -71,6 +73,7 @@
       </div>
 
       <div class="admin-stack">
+        <!-- Hidden Owner Shortcut: ONLY shown after owner email signs in -->
         <div id="ownerShortcutCard" class="card card-static owner-banner-card hidden">
           <div>
             <span class="badge-live"><span class="dot-live"></span> <span data-en="ADMIN ACCESS READY" data-bn="অ্যাডমিন অ্যাক্সেস সক্রিয়">ADMIN ACCESS READY</span></span>
@@ -82,6 +85,7 @@
           <a href="admin.html" class="btn btn-emerald" data-en="Open Admin Panel" data-bn="অ্যাডমিন প্যানেল খুলুন">Open Admin Panel</a>
         </div>
 
+        <!-- Current Subscription Summary -->
         <div class="card card-static">
           <h3 data-en="Your Current Plan" data-bn="আপনার বর্তমান প্ল্যান">Your Current Plan</h3>
           <p id="userPlanDetails" style="margin-top:4px;"></p>
@@ -89,6 +93,7 @@
 
         <div id="livePaymentStrip" class="payment-strip hidden"></div>
 
+        <!-- 24/7 Voucher Code Activation -->
         <div class="card card-static">
           <h3 data-en="Redeem 24/7 Activation / Voucher Code" data-bn="২৪/৭ ভাউচার কোড দিয়ে আনলক করুন">Redeem 24/7 Activation / Voucher Code</h3>
           <p style="margin-bottom:14px;" data-en="Have an activation code? Enter it below to unlock Premium immediately across all your paired phones." data-bn="আপনার কাছে অ্যাক্টিভেশন কোড থাকলে নিচে লিখে দিন — সাথে সাথেই আপনার সব ফোনে Premium চালু হবে।">
@@ -105,6 +110,7 @@
           </form>
         </div>
 
+        <!-- Submit Payment TrxID -->
         <div class="card card-static">
           <h3 data-en="Submit Payment TrxID for Premium" data-bn="Premium-এর জন্য পেমেন্ট TrxID সাবমিট করুন">Submit Payment TrxID for Premium</h3>
           <p style="margin-bottom:14px;" data-en="Select a pack, send payment to the number above, and submit your Transaction ID." data-bn="প্যাক বেছে নিয়ে উপরের নম্বরে পেমেন্ট করুন এবং আপনার Transaction ID নিচে সাবমিট করুন।">
@@ -142,6 +148,7 @@
           </form>
         </div>
 
+        <!-- User Request History -->
         <div class="card card-static">
           <h3 style="margin-bottom:12px;" data-en="My Payment Requests" data-bn="আমার পেমেন্ট রিকোয়েস্টসমূহ">My Payment Requests</h3>
           <div id="userRequestsList" class="admin-list"></div>
