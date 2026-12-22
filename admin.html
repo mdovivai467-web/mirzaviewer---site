@@ -38,6 +38,7 @@
   </header>
 
   <main class="container page-shell">
+    <!-- Hidden until verified Owner Auth succeeds; unauthorized users auto-redirect to account.html -->
     <section id="adminDashboard" class="hidden">
       <div class="card card-static topbar-card">
         <div>
@@ -52,6 +53,7 @@
       </div>
 
       <div class="admin-stack">
+        <!-- 1. Approval Mode + Payment Numbers + Free Plan Limits -->
         <div class="card card-static">
           <h3 data-en="1. Approval Mode, Payment Numbers &amp; Free Plan Limits" data-bn="১. অ্যাপ্রুভাল মোড, পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট">1. Approval Mode, Payment Numbers &amp; Free Plan Limits</h3>
           <p style="margin-bottom:14px;" data-en="Switch between MANUAL review or AUTO approval. Payment numbers and Free limits sync automatically to both Android App and Website." data-bn="MANUAL বা AUTO অ্যাপ্রুভাল মোড বেছে নিন। পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট সরাসরি অ্যান্ড্রয়েড অ্যাপ ও ওয়েবসাইটে সিঙ্ক হবে।">
@@ -136,6 +138,7 @@
           </form>
         </div>
 
+        <!-- 2. Premium Packs & Price Customizer -->
         <div class="card card-static">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
             <div>
@@ -241,6 +244,7 @@
           </form>
         </div>
 
+        <!-- 3. 24/7 Instant Voucher Codes -->
         <div class="card card-static">
           <h3 data-en="3. 24/7 Instant Activation / Voucher Codes" data-bn="৩. ২৪/৭ অটো অ্যাক্টিভেশন / ভাউচার কোড">3. 24/7 Instant Activation / Voucher Codes</h3>
           <p style="margin-bottom:14px;" data-en="Generate voucher codes for any pack so users can unlock Premium instantly 24/7 inside the Android app or website." data-bn="যেকোনো প্যাকের জন্য ভাউচার কোড তৈরি করুন, যাতে ইউজাররা ২৪/৭ অ্যাপ বা ওয়েবসাইটে কোড বসিয়েই সাথে সাথে অটো-আনলক করতে পারে।">
@@ -250,3 +254,93 @@
           <form id="voucherForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
             <div class="form-grid-3">
               <div class="field">
+                <label for="voucherCode" data-en="Voucher Code (min 4 chars)" data-bn="ভাউচার কোড (কমপক্ষে ৪ অক্ষর)">Voucher Code (min 4 chars)</label>
+                <input id="voucherCode" type="text" maxlength="32" placeholder="MIRZA2026" />
+              </div>
+              <div class="field">
+                <label for="voucherPlanSelect" data-en="Target Premium Pack" data-bn="টার্গেট প্রিমিয়াম প্যাক">Target Premium Pack</label>
+                <select id="voucherPlanSelect"></select>
+              </div>
+              <div class="field">
+                <label for="voucherMaxUses" data-en="Max Uses" data-bn="সর্বোচ্চ ব্যবহার সংখ্যা">Max Uses</label>
+                <input id="voucherMaxUses" type="number" min="1" max="10000" value="1" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="voucherNote" data-en="Note (Optional)" data-bn="নোট (ঐচ্ছিক)">Note (Optional)</label>
+              <input id="voucherNote" type="text" maxlength="160" placeholder="Customer promo or bKash order note" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-emerald" data-en="Create Voucher Code" data-bn="ভাউচার কোড তৈরি করুন">Create Voucher Code</button>
+            </div>
+          </form>
+
+          <div id="adminVouchersList" class="admin-list"></div>
+        </div>
+
+        <!-- 4. User Payment Requests -->
+        <div class="card card-static">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <h3 style="margin-bottom:4px;" data-en="4. User Payment Requests" data-bn="৪. ইউজার পেমেন্ট রিকোয়েস্ট">4. User Payment Requests</h3>
+              <p id="adminPendingSummary" data-en="Review incoming bKash / Nagad / Rocket / Direct TrxID requests." data-bn="ইউজারদের পাঠানো bKash / Nagad / Rocket / Direct TrxID রিকোয়েস্ট যাচাই ও অ্যাপ্রুভ করুন।">
+                Review incoming bKash / Nagad / Rocket / Direct TrxID requests.
+              </p>
+            </div>
+          </div>
+          <div id="adminRequestsList" class="admin-list"></div>
+        </div>
+
+        <!-- 5. Direct UID Entitlement & Provisioned Users -->
+        <div class="card card-static">
+          <h3 data-en="5. Direct User Activation &amp; Provisioned Plans" data-bn="৫. সরাসরি UID অ্যাক্টিভেশন ও ইউজার তালিকা">5. Direct User Activation &amp; Provisioned Plans</h3>
+          <p style="margin-bottom:14px;" data-en="Manually grant or revoke Premium access for any Account UID." data-bn="যেকোনো Account UID-এর জন্য সরাসরি Premium চালু বা বাতিল করুন।">
+            Manually grant or revoke Premium access for any Account UID.
+          </p>
+
+          <form id="directUidForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="directUid" data-en="Target User UID" data-bn="ইউজার UID">Target User UID</label>
+                <input id="directUid" type="text" maxlength="128" required placeholder="Paste Firebase UID" />
+              </div>
+              <div class="field">
+                <label for="directEmail" data-en="Target Email (Optional)" data-bn="ইউজার ইমেইল (ঐচ্ছিক)">Target Email (Optional)</label>
+                <input id="directEmail" type="email" maxlength="160" placeholder="user@gmail.com" />
+              </div>
+              <div class="field">
+                <label for="directPlanSelect" data-en="Select Pack" data-bn="প্যাক নির্বাচন করুন">Select Pack</label>
+                <select id="directPlanSelect"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="directNote" data-en="Admin Note (Optional)" data-bn="অ্যাডমিন নোট (ঐচ্ছিক)">Admin Note (Optional)</label>
+              <input id="directNote" type="text" maxlength="240" placeholder="Activated via website admin" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="submit" class="btn btn-primary" data-en="Activate Premium" data-bn="Premium চালু করুন">Activate Premium</button>
+              <button type="button" id="directRevokeBtn" class="btn btn-crimson" data-en="Revoke to Free" data-bn="Free-তে নামান">Revoke to Free</button>
+            </div>
+          </form>
+
+          <div id="adminEntitlementsList" class="admin-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MirzaViewer</strong> &bull; <span data-en="Smart Remote Monitoring &amp; Security" data-bn="স্মার্ট রিমোট মনিটরিং ও সিকিউরিটি">Smart Remote Monitoring &amp; Security</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+        <a href="terms.html" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলি">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
