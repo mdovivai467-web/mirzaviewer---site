@@ -4,34 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — MirzaViewer</title>
-  <style>
-    body{margin:0;font-family:Arial,sans-serif;background:#030b1d;color:#eaf2ff;line-height:1.7}
-    .wrap{max-width:780px;margin:0 auto;padding:40px 20px}
-    h1,h2{color:#00d9ff}
-    a{color:#00d9ff}
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>Terms of Service for MirzaViewer</h1>
-    <p><strong>Effective Date:</strong> December 20, 2026</p>
-    <p>By downloading or using the <strong>MirzaViewer</strong> Android app, you agree to these Terms of Service.</p>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MV</span>
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm" data-en="Back to Home" data-bn="হোমে ফিরুন">Back to Home</a>
+      </div>
+    </div>
+  </header>
 
-    <h2>1. Acceptable Use</h2>
-    <p>You agree to use MirzaViewer only to monitor devices and spaces that you own or have explicit permission to monitor. Any unlawful surveillance, unauthorized access, or misuse is strictly prohibited.</p>
+  <main class="legal-container">
+    <div class="pill">
+      <span class="dot-live"></span>
+      <span data-en="Effective Date: December 22, 2026" data-bn="কার্যকর তারিখ: ২২ ডিসেম্বর ২০২৬">Effective Date: December 22, 2026</span>
+    </div>
+    <h1 style="font-size:clamp(1.85rem,3.4vw,2.6rem);margin-bottom:10px;" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলি">Terms of Service</h1>
+    <p style="color:var(--text-muted);" data-en="By downloading, installing, or using MirzaViewer, you agree to comply with these terms and all applicable privacy laws." data-bn="MirzaViewer ডাউনলোড, ইনস্টল বা ব্যবহার করার মাধ্যমে আপনি নিচের শর্তাবলি ও প্রযোজ্য প্রাইভেসি আইন মেনে চলতে সম্মত হচ্ছেন।">
+      By downloading, installing, or using MirzaViewer, you agree to comply with these terms and all applicable privacy laws.
+    </p>
 
-    <h2>2. User Accounts</h2>
-    <p>You are responsible for keeping your Google or Email/Password login credentials and QR pairing codes secure. You may stop using the service and request account deletion at any time.</p>
+    <div class="legal-card">
+      <h2 data-en="1. Lawful &amp; Consented Monitoring Only" data-bn="১. বৈধ ও সম্মতিপূর্ণ ব্যবহার">1. Lawful &amp; Consented Monitoring Only</h2>
+      <ul>
+        <li data-en="You may install MirzaViewer Camera Mode only on Android devices that you own or have explicit legal permission to monitor." data-bn="আপনি কেবল নিজের মালিকানাধীন অথবা স্পষ্ট আইনি অনুমতিপ্রাপ্ত অ্যান্ড্রয়েড ডিভাইসেই MirzaViewer Camera Mode ব্যবহার করতে পারবেন।">
+          You may install MirzaViewer Camera Mode only on Android devices that you own or have explicit legal permission to monitor.
+        </li>
+        <li data-en="Covert surveillance, unauthorized access, or disabling visible foreground security notices is strictly prohibited." data-bn="গোপনে নজরদারি, অনুমতিহীন অ্যাক্সেস বা সিস্টেমের দৃশ্যমান নিরাপত্তা নোটিফিকেশন লুকানোর চেষ্টা সম্পূর্ণ নিষিদ্ধ।">
+          Covert surveillance, unauthorized access, or disabling visible foreground security notices is strictly prohibited.
+        </li>
+      </ul>
 
-    <h2>3. Service Availability</h2>
-    <p>MirzaViewer is provided "as is" without warranties of uninterrupted availability, as live streaming and alerts depend on your devices, network connection, and third-party services such as Firebase.</p>
+      <h2 data-en="2. Free Tier &amp; Premium License" data-bn="২. ফ্রি টিয়ার ও প্রিমিয়াম লাইসেন্স">2. Free Tier &amp; Premium License</h2>
+      <ul>
+        <li data-en="The Free plan includes 1 paired camera, 360p/480p live streaming (15 min per session preview), Always-On Mic preview (10 min per session), local recording, and QR pairing." data-bn="ফ্রি প্ল্যানে ১টি পেয়ার করা ক্যামেরা, 360p/480p লাইভ স্ট্রিমিং (সেশনে ১৫ মিনিট), Always-On মাইক্রোফোন (১০ মিনিট), লোকাল রেকর্ডিং ও QR পেয়ারিং অন্তর্ভুক্ত।">
+          The Free plan includes 1 paired camera, 360p/480p live streaming (15 min per session preview), Always-On Mic preview (10 min per session), local recording, and QR pairing.
+        </li>
+        <li data-en="MirzaViewer Premium unlocks unlimited cameras, 24/7 uninterrupted sessions, 720p/1080p HD, Live Screen Mirroring &amp; Remote Control, Auto-Sync Media, Direct Google Photos Upload, and Special Access controls." data-bn="MirzaViewer প্রিমিয়াম আনলিমিটেড ক্যামেরা, ২৪/৭ সেশন, 720p/1080p HD, লাইভ স্ক্রিন কন্ট্রোল, অটো-সিঙ্ক মিডিয়া, Google Photos আপলোড ও স্পেশাল অ্যাক্সেস আনলক করে।">
+          MirzaViewer Premium unlocks unlimited cameras, 24/7 uninterrupted sessions, 720p/1080p HD, Live Screen Mirroring &amp; Remote Control, Auto-Sync Media, Direct Google Photos Upload, and Special Access controls.
+        </li>
+        <li data-en="Premium licenses are bound to your Firebase Account UID after transaction verification by support (mdovivai467@gmail.com). Fraudulent or duplicate transaction submissions may result in revocation." data-bn="ট্রানজেকশন যাচাইয়ের পর আপনার Firebase Account UID-তে Premium লাইসেন্স সক্রিয় হয়। ভুয়া বা ডুপ্লিকেট ট্রানজেকশন দিলে অ্যাক্সেস বাতিল হতে পারে।">
+          Premium licenses are bound to your Firebase Account UID after transaction verification by support (mdovivai467@gmail.com). Fraudulent or duplicate transaction submissions may result in revocation.
+        </li>
+      </ul>
 
-    <h2>4. Privacy</h2>
-    <p>Your use of MirzaViewer is also governed by our <a href="./privacy.html">Privacy Policy</a>.</p>
+      <h2 data-en="3. Contact &amp; Support" data-bn="৩. যোগাযোগ ও সাপোর্ট">3. Contact &amp; Support</h2>
+      <p>
+        <span data-en="Questions regarding licensing, refunds, or account access:" data-bn="লাইসেন্স, পেমেন্ট বা অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রশ্নে যোগাযোগ করুন:">Questions regarding licensing, refunds, or account access:</span>
+        <a href="mailto:mdovivai467@gmail.com" style="color:var(--cyan);font-weight:700;">mdovivai467@gmail.com</a>
+      </p>
+    </div>
+  </main>
 
-    <h2>5. Contact</h2>
-    <p>For questions or support, email <a href="mailto:mdovivai467@gmail.com">mdovivai467@gmail.com</a>.</p>
-    <p><a href="./">← Back to MirzaViewer Home</a></p>
-  </div>
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 MirzaViewer</span>
+      <div class="footer-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
