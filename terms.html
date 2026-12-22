@@ -4,21 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — MirzaViewer</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("mirza_site_theme") === "light" ? "light" : "dark");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="terms">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
+      <a href="index.html" class="brand" aria-label="MirzaViewer Home">
         <span class="brand-mark">MV</span>
         <span>Mirza<span class="accent">Viewer</span></span>
       </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+      </nav>
+
       <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Dark or Light Mode">&#9728;&#65039;</button>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
         </div>
-        <a href="index.html" class="btn btn-outline btn-sm" data-en="Back to Home" data-bn="হোমে ফিরুন">Back to Home</a>
+        <a href="account.html" id="topLoginBtn" class="btn btn-primary nav-login-btn" data-en="Login" data-bn="লগইন">Login</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
       </div>
     </div>
   </header>
@@ -46,21 +59,20 @@
 
       <h2 data-en="2. Free Tier &amp; Premium License" data-bn="২. ফ্রি টিয়ার ও প্রিমিয়াম লাইসেন্স">2. Free Tier &amp; Premium License</h2>
       <ul>
-        <li data-en="The Free plan includes 1 paired camera, 360p/480p live streaming (15 min per session preview), Always-On Mic preview (10 min per session), local recording, and QR pairing." data-bn="ফ্রি প্ল্যানে ১টি পেয়ার করা ক্যামেরা, 360p/480p লাইভ স্ট্রিমিং (সেশনে ১৫ মিনিট), Always-On মাইক্রোফোন (১০ মিনিট), লোকাল রেকর্ডিং ও QR পেয়ারিং অন্তর্ভুক্ত।">
-          The Free plan includes 1 paired camera, 360p/480p live streaming (15 min per session preview), Always-On Mic preview (10 min per session), local recording, and QR pairing.
+        <li data-en="The Free plan includes starter camera pairing, 360p/480p live streaming preview, Always-On Mic preview, local recording, and QR pairing." data-bn="ফ্রি প্ল্যানে স্টার্টার ক্যামেরা পেয়ারিং, 360p/480p লাইভ স্ট্রিমিং প্রিভিউ, Always-On মাইক্রোফোন প্রিভিউ, লোকাল রেকর্ডিং ও QR পেয়ারিং অন্তর্ভুক্ত।">
+          The Free plan includes starter camera pairing, 360p/480p live streaming preview, Always-On Mic preview, local recording, and QR pairing.
         </li>
         <li data-en="MirzaViewer Premium unlocks unlimited cameras, 24/7 uninterrupted sessions, 720p/1080p HD, Live Screen Mirroring &amp; Remote Control, Auto-Sync Media, Direct Google Photos Upload, and Special Access controls." data-bn="MirzaViewer প্রিমিয়াম আনলিমিটেড ক্যামেরা, ২৪/৭ সেশন, 720p/1080p HD, লাইভ স্ক্রিন কন্ট্রোল, অটো-সিঙ্ক মিডিয়া, Google Photos আপলোড ও স্পেশাল অ্যাক্সেস আনলক করে।">
           MirzaViewer Premium unlocks unlimited cameras, 24/7 uninterrupted sessions, 720p/1080p HD, Live Screen Mirroring &amp; Remote Control, Auto-Sync Media, Direct Google Photos Upload, and Special Access controls.
         </li>
-        <li data-en="Premium licenses are bound to your Firebase Account UID after transaction verification by support (mdovivai467@gmail.com). Fraudulent or duplicate transaction submissions may result in revocation." data-bn="ট্রানজেকশন যাচাইয়ের পর আপনার Firebase Account UID-তে Premium লাইসেন্স সক্রিয় হয়। ভুয়া বা ডুপ্লিকেট ট্রানজেকশন দিলে অ্যাক্সেস বাতিল হতে পারে।">
-          Premium licenses are bound to your Firebase Account UID after transaction verification by support (mdovivai467@gmail.com). Fraudulent or duplicate transaction submissions may result in revocation.
+        <li data-en="Premium licenses are bound to your Firebase Account UID after transaction or voucher verification. Fraudulent or duplicate transaction submissions may result in revocation." data-bn="ট্রানজেকশন বা ভাউচার যাচাইয়ের পর আপনার Firebase Account UID-তে Premium লাইসেন্স সক্রিয় হয়। ভুয়া বা ডুপ্লিকেট ট্রানজেকশন দিলে অ্যাক্সেস বাতিল হতে পারে।">
+          Premium licenses are bound to your Firebase Account UID after transaction or voucher verification. Fraudulent or duplicate transaction submissions may result in revocation.
         </li>
       </ul>
 
-      <h2 data-en="3. Contact &amp; Support" data-bn="৩. যোগাযোগ ও সাপোর্ট">3. Contact &amp; Support</h2>
-      <p>
-        <span data-en="Questions regarding licensing, refunds, or account access:" data-bn="লাইসেন্স, পেমেন্ট বা অ্যাকাউন্ট সংক্রান্ত যেকোনো প্রশ্নে যোগাযোগ করুন:">Questions regarding licensing, refunds, or account access:</span>
-        <a href="mailto:mdovivai467@gmail.com" style="color:var(--cyan);font-weight:700;">mdovivai467@gmail.com</a>
+      <h2 data-en="3. Support" data-bn="৩. সহায়তা">3. Support</h2>
+      <p data-en="You can view your subscription status and upgrade requests anytime inside your MirzaViewer Account." data-bn="যেকোনো সময় আপনার MirzaViewer অ্যাকাউন্ট থেকে সাবস্ক্রিপশন স্ট্যাটাস ও পেমেন্ট রিকোয়েস্ট দেখতে পারবেন।">
+        You can view your subscription status and upgrade requests anytime inside your MirzaViewer Account.
       </p>
     </div>
   </main>
@@ -75,6 +87,7 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
