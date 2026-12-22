@@ -7,15 +7,19 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {
+  addDoc,
   collection,
   deleteDoc,
   doc,
   getDoc,
   getFirestore,
   onSnapshot,
+  query,
   serverTimestamp,
   setDoc,
-  updateDoc
+  updateDoc,
+  where,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const OWNER_EMAIL = "mdovivai467@gmail.com";
@@ -35,7 +39,10 @@ const auth = getAuth(app);
 const db = getFirestore(app, FIRESTORE_DB_ID);
 
 const STORAGE_LANG_KEY = "mirza_site_lang";
+const STORAGE_THEME_KEY = "mirza_site_theme";
 let currentLang = localStorage.getItem(STORAGE_LANG_KEY) === "bn" ? "bn" : "en";
+let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) === "light" ? "light" : "dark";
+let currentUser = null;
 
 const DEFAULT_PRO_FEATURES_EN = [
   "Unlimited Paired Cameras across devices",
@@ -133,7 +140,7 @@ const DEFAULT_CONFIG = {
   bkashNumber: "",
   nagadNumber: "",
   rocketNumber: "",
-  supportEmail: OWNER_EMAIL,
+  supportEmail: "",
   freeMaxCameras: 1,
   freeLiveMinutes: 15,
   freeMicMinutes: 10,
@@ -146,6 +153,9 @@ const DEFAULT_CONFIG = {
 let remotePlans = [];
 let hasRemotePlans = false;
 let currentConfig = { ...DEFAULT_CONFIG };
+let userEntitlement = null;
+let userRequests = [];
+let userListeners = [];
 let adminRequests = [];
 let adminVouchers = [];
 let adminEntitlements = [];
@@ -187,7 +197,7 @@ function sanitizePlanId(raw) {
 
 function sanitizeCodeId(raw) {
   const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
-  return clean.length >= 4 ? clean : `MV${clean.padEnd(4, "9")}`;
+  return clean;
 }
 
 function isOwnerAdminUser(user) {
@@ -197,6 +207,61 @@ function isOwnerAdminUser(user) {
     user.emailVerified === true &&
     user.email.trim().toLowerCase() === OWNER_EMAIL
   );
+}
+
+/* ========================= THEME & LANGUAGE ========================= */
+function applyTheme(theme) {
+  currentTheme = theme === "light" ? "light" : "dark";
+  localStorage.setItem(STORAGE_THEME_KEY, currentTheme);
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = currentTheme === "light" ? "🌙" : "☀️";
+    btn.title = currentTheme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode";
+    btn.setAttribute("aria-label", btn.title);
+  }
+}
+
+function updateTopNavAuthUi(user) {
+  const isBn = currentLang === "bn";
+  const topLoginBtn = document.getElementById("topLoginBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  if (topLoginBtn) {
+    if (!user) {
+      topLoginBtn.textContent = isBn ? "লগইন" : "Login";
+      topLoginBtn.classList.add("btn-primary");
+      topLoginBtn.classList.remove("btn-outline");
+    } else {
+      const label = (user.displayName || user.email || "Account").split(" ")[0].slice(0, 14);
+      topLoginBtn.textContent = label;
+      topLoginBtn.classList.remove("btn-primary");
+      topLoginBtn.classList.add("btn-outline");
+    }
+  }
+
+  // Strictly show Admin Panel nav link ONLY when verified owner is signed in
+  if (navLinks) {
+    let adminNav = document.getElementById("navAdminLink");
+    if (isOwnerAdminUser(user)) {
+      if (!adminNav) {
+        adminNav = document.createElement("a");
+        adminNav.id = "navAdminLink";
+        adminNav.href = "admin.html";
+        adminNav.className = "nav-admin-link";
+        if (document.body.dataset.page === "admin") {
+          adminNav.classList.add("active-link");
+        }
+        adminNav.setAttribute("data-en", "Admin Panel");
+        adminNav.setAttribute("data-bn", "অ্যাডমিন প্যানেল");
+        navLinks.appendChild(adminNav);
+      }
+      adminNav.textContent = isBn ? "অ্যাডমিন প্যানেল" : "Admin Panel";
+    } else if (adminNav) {
+      adminNav.remove();
+    }
+  }
 }
 
 function applyLanguage(lang) {
@@ -213,7 +278,14 @@ function applyLanguage(lang) {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
 
+  updateTopNavAuthUi(currentUser);
   renderPublicPricing();
+
+  if (document.body.dataset.page === "account") {
+    populateAccountPlanSelect();
+    renderAccountStatus();
+    renderUserRequestsList();
+  }
   if (document.body.dataset.page === "admin") {
     renderAdminPacksList();
     renderAdminVouchersList();
@@ -224,96 +296,91 @@ function applyLanguage(lang) {
 
 /* ========================= PUBLIC PRICING SYNC ========================= */
 function renderPublicPricing() {
-  const grid = document.getElementById("dynamicPricingGrid");
-  if (!grid) return;
-
   const isBn = currentLang === "bn";
   const cfg = currentConfig || DEFAULT_CONFIG;
-  const plans = effectivePlans().filter((p) => p.active !== false);
 
-  grid.innerHTML = "";
+  const grid = document.getElementById("dynamicPricingGrid");
+  if (grid) {
+    const plans = effectivePlans().filter((p) => p.active !== false);
+    grid.innerHTML = "";
 
-  // 1. Free Starter Card
-  const freeCard = el("div", "card pricing-card");
-  const freeTop = el("div");
-  freeTop.appendChild(el("span", "pill", isBn ? "স্টার্টার" : "STARTER"));
-  const freeHeading = el("h3", "", isBn ? (cfg.freePlanTitleBn || "ফ্রি প্ল্যান") : (cfg.freePlanTitleEn || "Free Plan"));
-  freeHeading.style.fontSize = "1.4rem";
-  freeTop.appendChild(freeHeading);
-  freeCard.appendChild(freeTop);
+    const freeCard = el("div", "card pricing-card");
+    const freeTop = el("div");
+    freeTop.appendChild(el("span", "pill", isBn ? "স্টার্টার" : "STARTER"));
+    const freeHeading = el("h3", "", isBn ? (cfg.freePlanTitleBn || "ফ্রি প্ল্যান") : (cfg.freePlanTitleEn || "Free Plan"));
+    freeHeading.style.fontSize = "1.4rem";
+    freeTop.appendChild(freeHeading);
+    freeCard.appendChild(freeTop);
 
-  const freePriceRow = el("div", "price-row");
-  freePriceRow.appendChild(el("span", "price-main", isBn ? "৳০" : "৳0"));
-  freePriceRow.appendChild(el("span", "price-alt", isBn ? "চিরদিন ফ্রি • কার্ড লাগবে না" : "Free forever • No card needed"));
-  freeCard.appendChild(freePriceRow);
+    const freePriceRow = el("div", "price-row");
+    freePriceRow.appendChild(el("span", "price-main", isBn ? "৳০" : "৳0"));
+    freePriceRow.appendChild(el("span", "price-alt", isBn ? "চিরদিন ফ্রি • কার্ড লাগবে না" : "Free forever • No card needed"));
+    freeCard.appendChild(freePriceRow);
 
-  const freeUl = el("ul", "check-list");
-  const freeFeatureText = isBn ? (cfg.freeFeaturesBn || DEFAULT_FREE_FEATURES_BN) : (cfg.freeFeaturesEn || DEFAULT_FREE_FEATURES_EN);
-  const freeLines = freeFeatureText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-  if (freeLines.length === 0) {
-    freeLines.push(
-      isBn
-        ? `${cfg.freeMaxCameras}টি ক্যামেরা • ${cfg.freeLiveMinutes} মি. লাইভ / ${cfg.freeMicMinutes} মি. মাইক`
-        : `${cfg.freeMaxCameras} Camera(s) • ${cfg.freeLiveMinutes}m Live / ${cfg.freeMicMinutes}m Mic`
-    );
-  }
-  freeLines.forEach((line) => {
-    const li = el("li");
-    li.appendChild(el("span", "check-ok", "✓"));
-    li.appendChild(el("span", "", line));
-    freeUl.appendChild(li);
-  });
-  freeCard.appendChild(freeUl);
-
-  const freeBtn = el("a", "btn btn-outline", isBn ? "ফ্রি APK ডাউনলোড করুন" : "Download Free APK");
-  freeBtn.href = "https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest";
-  freeBtn.target = "_blank";
-  freeBtn.rel = "noopener";
-  freeCard.appendChild(freeBtn);
-  grid.appendChild(freeCard);
-
-  // 2. Dynamic Premium Packs
-  plans.forEach((plan) => {
-    const card = el("div", `card pricing-card${plan.featured ? " featured" : ""}`);
-    const top = el("div");
-    const badgeText = (isBn ? plan.badgeBn : plan.badgeEn) || "";
-    if (badgeText.trim()) {
-      const badge = el("span", "badge-pro", badgeText);
-      badge.style.marginBottom = "10px";
-      top.appendChild(badge);
+    const freeUl = el("ul", "check-list");
+    const freeFeatureText = isBn ? (cfg.freeFeaturesBn || DEFAULT_FREE_FEATURES_BN) : (cfg.freeFeaturesEn || DEFAULT_FREE_FEATURES_EN);
+    const freeLines = freeFeatureText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (freeLines.length === 0) {
+      freeLines.push(
+        isBn
+          ? `${cfg.freeMaxCameras}টি ক্যামেরা • ${cfg.freeLiveMinutes} মি. লাইভ / ${cfg.freeMicMinutes} মি. মাইক`
+          : `${cfg.freeMaxCameras} Camera(s) • ${cfg.freeLiveMinutes}m Live / ${cfg.freeMicMinutes}m Mic`
+      );
     }
-    const h3 = el("h3", "", isBn ? (plan.nameBn || plan.nameEn) : (plan.nameEn || plan.nameBn));
-    h3.style.fontSize = "1.4rem";
-    top.appendChild(h3);
-    card.appendChild(top);
-
-    const priceRow = el("div", "price-row");
-    priceRow.appendChild(el("span", "price-main", `৳${Number(plan.priceBdt || 0).toLocaleString("en-US")}`));
-    priceRow.appendChild(el("span", "price-alt", `(${plan.priceUsd || "$1.99"})`));
-    priceRow.appendChild(el("span", "price-alt", isBn ? (plan.periodBn || "") : (plan.periodEn || "")));
-    card.appendChild(priceRow);
-
-    const ul = el("ul", "check-list");
-    const featText = isBn ? (plan.featuresBn || DEFAULT_PRO_FEATURES_BN) : (plan.featuresEn || DEFAULT_PRO_FEATURES_EN);
-    featText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 8).forEach((line) => {
+    freeLines.forEach((line) => {
       const li = el("li");
       li.appendChild(el("span", "check-ok", "✓"));
       li.appendChild(el("span", "", line));
-      ul.appendChild(li);
+      freeUl.appendChild(li);
     });
-    card.appendChild(ul);
+    freeCard.appendChild(freeUl);
 
-    const cta = el(
-      "a",
-      `btn ${plan.featured ? "btn-primary" : "btn-outline"}`,
-      isBn ? "অ্যাপ থেকে অ্যাক্টিভেট করুন" : "Unlock in MirzaViewer App"
-    );
-    cta.href = "#download";
-    card.appendChild(cta);
-    grid.appendChild(card);
-  });
+    const freeBtn = el("a", "btn btn-outline", isBn ? "ফ্রি APK ডাউনলোড করুন" : "Download Free APK");
+    freeBtn.href = "download.html";
+    freeCard.appendChild(freeBtn);
+    grid.appendChild(freeCard);
 
-  // 3. Update Comparison Table & Support Contact
+    plans.forEach((plan) => {
+      const card = el("div", `card pricing-card${plan.featured ? " featured" : ""}`);
+      const top = el("div");
+      const badgeText = (isBn ? plan.badgeBn : plan.badgeEn) || "";
+      if (badgeText.trim()) {
+        const badge = el("span", "badge-pro", badgeText);
+        badge.style.marginBottom = "10px";
+        top.appendChild(badge);
+      }
+      const h3 = el("h3", "", isBn ? (plan.nameBn || plan.nameEn) : (plan.nameEn || plan.nameBn));
+      h3.style.fontSize = "1.4rem";
+      top.appendChild(h3);
+      card.appendChild(top);
+
+      const priceRow = el("div", "price-row");
+      priceRow.appendChild(el("span", "price-main", `৳${Number(plan.priceBdt || 0).toLocaleString("en-US")}`));
+      priceRow.appendChild(el("span", "price-alt", `(${plan.priceUsd || "$1.99"})`));
+      priceRow.appendChild(el("span", "price-alt", isBn ? (plan.periodBn || "") : (plan.periodEn || "")));
+      card.appendChild(priceRow);
+
+      const ul = el("ul", "check-list");
+      const featText = isBn ? (plan.featuresBn || DEFAULT_PRO_FEATURES_BN) : (plan.featuresEn || DEFAULT_PRO_FEATURES_EN);
+      featText.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 8).forEach((line) => {
+        const li = el("li");
+        li.appendChild(el("span", "check-ok", "✓"));
+        li.appendChild(el("span", "", line));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+
+      const cta = el(
+        "a",
+        `btn ${plan.featured ? "btn-primary" : "btn-outline"}`,
+        isBn ? "অ্যাকাউন্ট থেকে অ্যাক্টিভেট করুন" : "Unlock via Account / App"
+      );
+      cta.href = "account.html";
+      card.appendChild(cta);
+      grid.appendChild(card);
+    });
+  }
+
   const tblFreeCams = document.getElementById("tblFreeCameras");
   const tblFreeLive = document.getElementById("tblFreeLive");
   const tblFreeMic = document.getElementById("tblFreeMic");
@@ -321,16 +388,6 @@ function renderPublicPricing() {
   if (tblFreeLive) tblFreeLive.textContent = isBn ? `${cfg.freeLiveMinutes} মিনিট প্রিভিউ` : `${cfg.freeLiveMinutes} min preview`;
   if (tblFreeMic) tblFreeMic.textContent = isBn ? `${cfg.freeMicMinutes} মিনিট প্রিভিউ` : `${cfg.freeMicMinutes} min preview`;
 
-  const supportEmail = cfg.supportEmail || OWNER_EMAIL;
-  const heroSup = document.getElementById("heroSupportEmailText");
-  const footerSup = document.getElementById("footerSupportEmailLink");
-  if (heroSup) heroSup.textContent = `Support: ${supportEmail}`;
-  if (footerSup) {
-    footerSup.textContent = supportEmail;
-    footerSup.href = `mailto:${supportEmail}`;
-  }
-
-  // 4. Configured bKash / Nagad / Rocket Numbers
   const strip = document.getElementById("livePaymentStrip");
   if (strip) {
     const entries = [
@@ -374,6 +431,9 @@ function attachPublicListeners() {
       hasRemotePlans = true;
       remotePlans = snap.docs.map((d) => ({ ...d.data(), planId: d.data().planId || d.id }));
       renderPublicPricing();
+      if (document.body.dataset.page === "account") {
+        populateAccountPlanSelect();
+      }
       if (document.body.dataset.page === "admin") {
         renderAdminPacksList();
         populatePackSelects();
@@ -401,7 +461,304 @@ function attachPublicListeners() {
   );
 }
 
-/* ========================= OWNER ADMIN CONSOLE ========================= */
+/* ========================= USER ACCOUNT PORTAL (account.html) ========================= */
+function detachUserListeners() {
+  userListeners.forEach((unsub) => {
+    try {
+      unsub();
+    } catch (_e) {}
+  });
+  userListeners = [];
+}
+
+function populateAccountPlanSelect() {
+  const select = document.getElementById("userPlanSelect");
+  if (!select) return;
+  const isBn = currentLang === "bn";
+  const plans = effectivePlans().filter((p) => p.active !== false);
+  const prev = select.value;
+  select.innerHTML = "";
+  plans.forEach((p) => {
+    const opt = document.createElement("option");
+    opt.value = p.planId;
+    opt.textContent = `${isBn ? (p.nameBn || p.nameEn) : p.nameEn} — ৳${p.priceBdt} (${p.priceUsd})`;
+    select.appendChild(opt);
+  });
+  if (prev && plans.some((p) => p.planId === prev)) {
+    select.value = prev;
+  }
+}
+
+function renderAccountStatus() {
+  const badge = document.getElementById("userPlanBadge");
+  const details = document.getElementById("userPlanDetails");
+  if (!badge || !details) return;
+
+  const isBn = currentLang === "bn";
+  const now = Date.now();
+  const ent = userEntitlement;
+  const isPro = Boolean(
+    ent &&
+    ent.active === true &&
+    ent.planTier === "PREMIUM" &&
+    (Number(ent.expiresAtEpochMs || 0) === 0 || Number(ent.expiresAtEpochMs) > now)
+  );
+
+  badge.className = `badge-status ${isPro ? "ok" : "info"}`;
+  if (isPro) {
+    badge.textContent = `${ent.planName || ent.planCycle || "PREMIUM"} ACTIVE`;
+    const exp = Number(ent.expiresAtEpochMs || 0);
+    details.textContent = exp <= 0
+      ? (isBn ? "লাইফটাইম প্রিমিয়াম অ্যাক্সেস সক্রিয় রয়েছে।" : "Lifetime Premium access is active on your account.")
+      : (isBn
+        ? `মেয়াদ: ${new Date(exp).toLocaleDateString()} পর্যন্ত সক্রিয়।`
+        : `Active until ${new Date(exp).toLocaleDateString()}.`);
+  } else {
+    badge.textContent = isBn ? "ফ্রি প্ল্যান" : "FREE PLAN";
+    details.textContent = isBn
+      ? "বর্তমানে ফ্রি প্ল্যান সক্রিয়। প্রিমিয়াম নিতে নিচের ভাউচার কোড বা TrxID সাবমিট করুন।"
+      : "Currently on Free Plan. Redeem a voucher code or submit a TrxID below to upgrade.";
+  }
+}
+
+function renderUserRequestsList() {
+  const container = document.getElementById("userRequestsList");
+  if (!container) return;
+  const isBn = currentLang === "bn";
+  container.innerHTML = "";
+
+  if (userRequests.length === 0) {
+    container.appendChild(el("p", "", isBn ? "এখনো কোনো আপগ্রেড রিকোয়েস্ট পাঠানো হয়নি।" : "No upgrade requests submitted yet.")).style.color = "var(--text-muted)";
+    return;
+  }
+
+  userRequests.forEach((req) => {
+    const row = el("div", "admin-row-card");
+    const info = el("div");
+    const title = el("strong", "", `${req.planName || req.requestedCycle} • ${req.paymentMethod} `);
+    const cls = req.status === "APPROVED" ? "ok" : req.status === "REJECTED" ? "danger" : "warn";
+    title.appendChild(el("span", `badge-status ${cls}`, req.status));
+    info.appendChild(title);
+
+    const sub = el("div", "", `Trx: ${req.transactionId}${req.adminNote ? ` • ${req.adminNote}` : ""}`);
+    sub.style.color = "var(--text-muted)";
+    sub.style.fontSize = "0.85rem";
+    info.appendChild(sub);
+    row.appendChild(info);
+    container.appendChild(row);
+  });
+}
+
+function startUserAccountStreams(user) {
+  detachUserListeners();
+
+  userListeners.push(
+    onSnapshot(doc(db, "entitlements", user.uid), (snap) => {
+      userEntitlement = snap.exists() ? snap.data() : null;
+      renderAccountStatus();
+    })
+  );
+
+  userListeners.push(
+    onSnapshot(
+      query(collection(db, "upgradeRequests"), where("userId", "==", user.uid)),
+      (snap) => {
+        userRequests = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderUserRequestsList();
+      }
+    )
+  );
+}
+
+function bindAccountPageEvents() {
+  const loginBtn = document.getElementById("accountGoogleLoginBtn");
+  const logoutBtn = document.getElementById("accountLogoutBtn");
+  const authErrorBox = document.getElementById("accountAuthError");
+  const loginCard = document.getElementById("accountLoginCard");
+  const portal = document.getElementById("accountPortal");
+  const ownerCard = document.getElementById("ownerShortcutCard");
+  const emailEl = document.getElementById("accountUserEmail");
+  const nameEl = document.getElementById("accountUserName");
+  const uidEl = document.getElementById("accountUserUid");
+
+  loginBtn?.addEventListener("click", async () => {
+    authErrorBox?.classList.add("hidden");
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      if (authErrorBox) {
+        authErrorBox.classList.remove("hidden");
+        if (err.code === "auth/unauthorized-domain") {
+          authErrorBox.textContent = "Domain not authorized in Firebase Authentication settings.";
+        } else {
+          authErrorBox.textContent = err.message || "Google Sign-In failed.";
+        }
+      }
+    }
+  });
+
+  logoutBtn?.addEventListener("click", async () => {
+    detachUserListeners();
+    await signOut(auth);
+  });
+
+  document.getElementById("copyUidBtn")?.addEventListener("click", async () => {
+    if (!currentUser) return;
+    try {
+      await navigator.clipboard.writeText(currentUser.uid);
+      showToast(currentLang === "bn" ? "আপনার UID কপি হয়েছে" : "Copied your Account UID");
+    } catch (_e) {
+      showToast(currentUser.uid);
+    }
+  });
+
+  document.getElementById("userVoucherForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const isBn = currentLang === "bn";
+    const code = sanitizeCodeId(document.getElementById("userVoucherInput").value);
+    if (code.length < 4) {
+      showToast(isBn ? "সঠিক ভাউচার কোড লিখুন (কমপক্ষে ৪ অক্ষর)।" : "Enter a valid voucher code (min 4 characters).");
+      return;
+    }
+
+    try {
+      const codeRef = doc(db, "activationCodes", code);
+      const codeSnap = await getDoc(codeRef);
+      if (!codeSnap.exists()) {
+        showToast(isBn ? "ভাউচার কোড পাওয়া যায়নি।" : "Voucher code not found.");
+        return;
+      }
+      const c = codeSnap.data();
+      if (!c.active || Number(c.usedCount || 0) >= Number(c.maxUses || 1)) {
+        showToast(isBn ? "এই কোডের মেয়াদ বা ব্যবহার সংখ্যা শেষ হয়ে গেছে।" : "This voucher code is inactive or fully used.");
+        return;
+      }
+
+      const days = Math.max(0, parseInt(c.durationDays ?? 30, 10) || 0);
+      const expiresAtEpochMs = days <= 0 ? 0 : (Date.now() + days * 86400000 - 30000);
+      const entRef = doc(db, "entitlements", currentUser.uid);
+      const entSnap = await getDoc(entRef);
+
+      const batch = writeBatch(db);
+      batch.update(codeRef, {
+        usedCount: Number(c.usedCount || 0) + 1,
+        lastRedeemedByUid: currentUser.uid,
+        updatedAt: serverTimestamp()
+      });
+
+      if (entSnap.exists()) {
+        batch.update(entRef, {
+          email: (currentUser.email || "").slice(0, 160),
+          planTier: "PREMIUM",
+          planCycle: sanitizePlanCode(c.planCode, "MONTHLY"),
+          planName: String(c.planName || c.planCode).slice(0, 80),
+          active: true,
+          expiresAtEpochMs,
+          activatedByCode: code,
+          note: "Redeemed via web account",
+          updatedAt: serverTimestamp()
+        });
+      } else {
+        batch.set(entRef, {
+          userId: currentUser.uid,
+          email: (currentUser.email || "").slice(0, 160),
+          planTier: "PREMIUM",
+          planCycle: sanitizePlanCode(c.planCode, "MONTHLY"),
+          planName: String(c.planName || c.planCode).slice(0, 80),
+          active: true,
+          expiresAtEpochMs,
+          activatedByCode: code,
+          note: "Redeemed via web account",
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      }
+
+      await batch.commit();
+      document.getElementById("userVoucherInput").value = "";
+      showToast(isBn ? "অভিনন্দন! Premium চালু হয়েছে।" : "Success! Premium unlocked on your account.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.getElementById("userUpgradeForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!currentUser) return;
+    const isBn = currentLang === "bn";
+    const plans = effectivePlans();
+    const chosen = plans.find((p) => p.planId === document.getElementById("userPlanSelect").value) || plans[0];
+    if (!chosen) return;
+
+    const method = document.getElementById("userPayMethod").value || "BKASH";
+    const trxId = document.getElementById("userTrxId").value.trim().slice(0, 80);
+    const senderPhone = document.getElementById("userSenderPhone").value.trim().slice(0, 32);
+
+    if (trxId.length < 3) {
+      showToast(isBn ? "সঠিক Transaction ID লিখুন।" : "Enter a valid Transaction ID (min 3 characters).");
+      return;
+    }
+
+    try {
+      await addDoc(collection(db, "upgradeRequests"), {
+        userId: currentUser.uid,
+        userEmail: (currentUser.email || "").slice(0, 160),
+        userDisplayName: (currentUser.displayName || currentUser.email || "User").slice(0, 80),
+        requestedCycle: sanitizePlanCode(chosen.code, "MONTHLY"),
+        planId: chosen.planId,
+        planName: String(chosen.nameEn || chosen.code).slice(0, 80),
+        durationDays: Math.max(0, parseInt(chosen.durationDays ?? 30, 10) || 0),
+        paymentMethod: method,
+        transactionId: trxId,
+        senderPhone,
+        amountLabel: `৳${chosen.priceBdt} (${chosen.priceUsd})`,
+        status: "PENDING",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+
+      document.getElementById("userTrxId").value = "";
+      document.getElementById("userSenderPhone").value = "";
+      showToast(isBn ? "পেমেন্ট রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!" : "Upgrade request submitted! Check status below.");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      detachUserListeners();
+      userEntitlement = null;
+      userRequests = [];
+      loginCard?.classList.remove("hidden");
+      portal?.classList.add("hidden");
+      ownerCard?.classList.add("hidden");
+      return;
+    }
+
+    loginCard?.classList.add("hidden");
+    portal?.classList.remove("hidden");
+    if (nameEl) nameEl.textContent = user.displayName || "MirzaViewer Member";
+    if (emailEl) emailEl.textContent = user.email || "";
+    if (uidEl) uidEl.textContent = `UID: ${user.uid}`;
+
+    if (isOwnerAdminUser(user)) {
+      ownerCard?.classList.remove("hidden");
+    } else {
+      ownerCard?.classList.add("hidden");
+    }
+
+    populateAccountPlanSelect();
+    startUserAccountStreams(user);
+  });
+}
+
+/* ========================= OWNER ADMIN CONSOLE (admin.html) ========================= */
 function detachAdminListeners() {
   adminListeners.forEach((unsub) => {
     try {
@@ -829,85 +1186,36 @@ function startAdminDashboardStreams() {
 }
 
 function bindAdminPageEvents() {
-  const loginBtn = document.getElementById("adminGoogleLoginBtn");
-  const deniedSignOutBtn = document.getElementById("adminDeniedSignOutBtn");
   const logoutBtn = document.getElementById("adminLogoutBtn");
-  const authErrorBox = document.getElementById("adminAuthError");
-  const authGate = document.getElementById("adminAuthGate");
   const dashboard = document.getElementById("adminDashboard");
   const emailLabel = document.getElementById("adminSignedInEmail");
 
-  if (loginBtn) {
-    loginBtn.addEventListener("click", async () => {
-      authErrorBox?.classList.add("hidden");
-      const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        if (authErrorBox) {
-          authErrorBox.classList.remove("hidden");
-          if (err.code === "auth/unauthorized-domain") {
-            authErrorBox.textContent = "Domain not authorized yet in Firebase Auth! Add mdovivai467-web.github.io in Firebase Console → Authentication → Settings → Authorized domains.";
-          } else {
-            authErrorBox.textContent = err.message || "Google Sign-In failed.";
-          }
-        }
-      }
-    });
-  }
-
-  const doSignOut = async () => {
+  logoutBtn?.addEventListener("click", async () => {
     detachAdminListeners();
     await signOut(auth);
-  };
-  deniedSignOutBtn?.addEventListener("click", doSignOut);
-  logoutBtn?.addEventListener("click", doSignOut);
+    window.location.replace("account.html");
+  });
 
-  let selectedApprovalMode = "MANUAL";
-  document.getElementById("modeManualBtn")?.addEventListener("click", () => {
-    selectedApprovalMode = "MANUAL";
-    setApprovalModeUi("MANUAL");
-  });
-  document.getElementById("modeAutoBtn")?.addEventListener("click", () => {
-    selectedApprovalMode = "AUTO";
-    setApprovalModeUi("AUTO");
-  });
+  document.getElementById("modeManualBtn")?.addEventListener("click", () => setApprovalModeUi("MANUAL"));
+  document.getElementById("modeAutoBtn")?.addEventListener("click", () => setApprovalModeUi("AUTO"));
 
   onAuthStateChanged(auth, (user) => {
-    if (!user) {
+    // Strictly redirect non-owners or unauthenticated visitors without exposing admin UI or owner email
+    if (!user || !isOwnerAdminUser(user)) {
       detachAdminListeners();
-      authGate?.classList.remove("hidden");
-      dashboard?.classList.add("hidden");
-      deniedSignOutBtn?.classList.add("hidden");
+      window.location.replace("account.html");
       return;
     }
 
-    if (!isOwnerAdminUser(user)) {
-      detachAdminListeners();
-      authGate?.classList.remove("hidden");
-      dashboard?.classList.add("hidden");
-      deniedSignOutBtn?.classList.remove("hidden");
-      if (authErrorBox) {
-        authErrorBox.classList.remove("hidden");
-        authErrorBox.textContent = `Access denied for ${user.email || user.uid}. Only verified owner ${OWNER_EMAIL} is allowed.`;
-      }
-      return;
-    }
-
-    authErrorBox?.classList.add("hidden");
-    authGate?.classList.add("hidden");
     dashboard?.classList.remove("hidden");
     if (emailLabel) emailLabel.textContent = user.email;
 
-    selectedApprovalMode = currentConfig.approvalMode || "MANUAL";
     fillConfigForm(currentConfig);
     populatePackSelects();
     renderAdminPacksList();
     startAdminDashboardStreams();
   });
 
-  // Config Save
   document.getElementById("configForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const isAuto = document.getElementById("modeAutoBtn")?.classList.contains("active");
@@ -949,15 +1257,12 @@ function bindAdminPageEvents() {
     }
   });
 
-  // Pack Editor
   document.getElementById("newPackBtn")?.addEventListener("click", () => {
     loadPackIntoForm(null);
     document.getElementById("packEditorForm")?.scrollIntoView({ behavior: "smooth" });
   });
 
-  document.getElementById("resetPackFormBtn")?.addEventListener("click", () => {
-    loadPackIntoForm(null);
-  });
+  document.getElementById("resetPackFormBtn")?.addEventListener("click", () => loadPackIntoForm(null));
 
   document.getElementById("seedDefaultsBtn")?.addEventListener("click", async () => {
     try {
@@ -1021,7 +1326,6 @@ function bindAdminPageEvents() {
     }
   });
 
-  // Voucher Creator
   document.getElementById("voucherForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const plans = effectivePlans();
@@ -1030,7 +1334,8 @@ function bindAdminPageEvents() {
     if (!chosen) return;
 
     const rawCode = document.getElementById("voucherCode").value.trim();
-    const code = sanitizeCodeId(rawCode || `MV${chosen.code.slice(0, 3)}${Math.floor(1000 + Math.random() * 9000)}`);
+    const clean = sanitizeCodeId(rawCode || `MV${chosen.code.slice(0, 3)}${Math.floor(1000 + Math.random() * 9000)}`);
+    const code = clean.length >= 4 ? clean : `MV${clean.padEnd(4, "9")}`;
     const maxUses = Math.max(1, Math.min(10000, parseInt(document.getElementById("voucherMaxUses").value || "1", 10) || 1));
     const note = document.getElementById("voucherNote").value.trim().slice(0, 160);
 
@@ -1057,7 +1362,6 @@ function bindAdminPageEvents() {
     }
   });
 
-  // Direct UID Grant / Revoke
   document.getElementById("directUidForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const uid = document.getElementById("directUid").value.trim();
@@ -1096,6 +1400,12 @@ function bindAdminPageEvents() {
 
 /* ========================= SHARED INIT ========================= */
 document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(currentTheme);
+
+  document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+    applyTheme(currentTheme === "light" ? "dark" : "light");
+  });
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
@@ -1116,19 +1426,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const copySupportBtn = document.getElementById("copySupportEmailBtn");
-  if (copySupportBtn) {
-    copySupportBtn.addEventListener("click", async () => {
-      const email = currentConfig.supportEmail || OWNER_EMAIL;
-      try {
-        await navigator.clipboard.writeText(email);
-        showToast(currentLang === "bn" ? `সাপোর্ট ইমেইল কপি হয়েছে: ${email}` : `Copied support email: ${email}`);
-      } catch (_err) {
-        showToast(email);
-      }
-    });
-  }
-
   document.querySelectorAll("[data-apk-download]").forEach((btn) => {
     btn.addEventListener("click", () => {
       showToast(
@@ -1139,8 +1436,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    updateTopNavAuthUi(user);
+  });
+
   applyLanguage(currentLang);
   attachPublicListeners();
+
+  if (document.body.dataset.page === "account") {
+    bindAccountPageEvents();
+  }
   if (document.body.dataset.page === "admin") {
     loadPackIntoForm(null);
     bindAdminPageEvents();
