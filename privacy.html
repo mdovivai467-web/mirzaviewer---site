@@ -4,21 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — MirzaViewer</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("mirza_site_theme") === "light" ? "light" : "dark");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="privacy">
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
+      <a href="index.html" class="brand" aria-label="MirzaViewer Home">
         <span class="brand-mark">MV</span>
         <span>Mirza<span class="accent">Viewer</span></span>
       </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" class="active-link" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+      </nav>
+
       <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Dark or Light Mode">&#9728;&#65039;</button>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
         </div>
-        <a href="index.html" class="btn btn-outline btn-sm" data-en="Back to Home" data-bn="হোমে ফিরুন">Back to Home</a>
+        <a href="account.html" id="topLoginBtn" class="btn btn-primary nav-login-btn" data-en="Login" data-bn="লগইন">Login</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
       </div>
     </div>
   </header>
@@ -69,12 +82,11 @@
       </ul>
 
       <h2 data-en="5. Premium Activation Requests &amp; Data Deletion" data-bn="৫. প্রিমিয়াম অ্যাক্টিভেশন ও ডাটা ডিলিট">5. Premium Activation Requests &amp; Data Deletion</h2>
-      <p data-en="When you submit a Premium activation request inside the app, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data." data-bn="অ্যাপের মধ্যে Premium অ্যাক্টিভেশন রিকোয়েস্ট সাবমিট করলে আপনার UID, ইমেইল, প্ল্যান এবং ট্রানজেকশন আইডি শুধুমাত্র লাইসেন্স যাচাইয়ের জন্য সংরক্ষণ করা হয়। আমরা কখনোই ব্যক্তিগত তথ্য বিক্রি বা তৃতীয় পক্ষের সাথে শেয়ার করি না।">
-        When you submit a Premium activation request inside the app, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data.
+      <p data-en="When you submit a Premium activation request inside the app or web account, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data." data-bn="অ্যাপ বা ওয়েব অ্যাকাউন্ট থেকে Premium অ্যাক্টিভেশন রিকোয়েস্ট সাবমিট করলে আপনার UID, ইমেইল, প্ল্যান এবং ট্রানজেকশন আইডি শুধুমাত্র লাইসেন্স যাচাইয়ের জন্য সংরক্ষণ করা হয়। আমরা কখনোই ব্যক্তিগত তথ্য বিক্রি বা তৃতীয় পক্ষের সাথে শেয়ার করি না।">
+        When you submit a Premium activation request inside the app or web account, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data.
       </p>
-      <p>
-        <span data-en="To request full account or pairing data deletion, email:" data-bn="আপনার অ্যাকাউন্ট বা সব ডাটা মুছে ফেলতে চাইলে যোগাযোগ করুন:">To request full account or pairing data deletion, email:</span>
-        <a href="mailto:mdovivai467@gmail.com" style="color:var(--cyan);font-weight:700;">mdovivai467@gmail.com</a>
+      <p data-en="You may request full account or pairing data deletion anytime from your MirzaViewer account or GitHub support repository." data-bn="যেকোনো সময় আপনার MirzaViewer অ্যাকাউন্ট থেকে সব ডাটা ডিলিট করার অনুরোধ জানাতে পারবেন।">
+        You may request full account or pairing data deletion anytime from your MirzaViewer account or GitHub support repository.
       </p>
     </div>
   </main>
@@ -89,6 +101,7 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
