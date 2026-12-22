@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Login — MirzaViewer</title>
+  <meta name="description" content="Sign in to your MirzaViewer account to check your plan, redeem 24/7 voucher codes, or submit payment verification." />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("mirza_site_theme") === "light" ? "light" : "dark");</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="account">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MirzaViewer Home">
+        <span class="brand-mark">MV</span>
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Dark or Light Mode">&#9728;&#65039;</button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <a href="account.html" id="topLoginBtn" class="btn btn-primary nav-login-btn" data-en="Login" data-bn="লগইন">Login</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <section id="accountLoginCard" class="card card-static auth-hero-card">
+      <div>
+        <span class="pill" data-en="MIRZAVIEWER ACCOUNT" data-bn="MIRZAVIEWER অ্যাকাউন্ট">MIRZAVIEWER ACCOUNT</span>
+        <h1 style="font-size:1.75rem;margin-bottom:8px;" data-en="Sign In to MirzaViewer" data-bn="MirzaViewer-এ লগইন করুন">Sign In to MirzaViewer</h1>
+        <p style="color:var(--text-muted);font-size:0.95rem;" data-en="Sign in with your Google account to view your Free or Premium status, redeem 24/7 voucher codes, or submit payment TrxID." data-bn="আপনার ফ্রি বা প্রিমিয়াম প্ল্যান দেখতে, ২৪/৭ ভাউচার কোড ব্যবহার করতে অথবা পেমেন্ট TrxID সাবমিট করতে Google দিয়ে লগইন করুন।">
+          Sign in with your Google account to view your Free or Premium status, redeem 24/7 voucher codes, or submit payment TrxID.
+        </p>
+      </div>
+
+      <div id="accountAuthError" class="badge-status danger hidden" style="justify-content:center;padding:10px 14px;border-radius:12px;"></div>
+
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+        <button type="button" id="accountGoogleLoginBtn" class="btn btn-primary" data-en="Continue with Google" data-bn="Google দিয়ে লগইন করুন">
+          Continue with Google
+        </button>
+      </div>
+    </section>
+
+    <section id="accountPortal" class="hidden">
+      <div class="card card-static topbar-card">
+        <div>
+          <span id="userPlanBadge" class="badge-status info">FREE PLAN</span>
+          <h2 id="accountUserName" style="margin-top:8px;">MirzaViewer Member</h2>
+          <p id="accountUserEmail" style="color:var(--text-muted);font-size:0.9rem;"></p>
+          <p id="accountUserUid" style="color:var(--text-muted);font-size:0.8rem;margin-top:2px;"></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" id="copyUidBtn" class="btn btn-outline btn-sm" data-en="Copy UID" data-bn="UID কপি করুন">Copy UID</button>
+          <button type="button" id="accountLogoutBtn" class="btn btn-crimson btn-sm" data-en="Sign Out" data-bn="সাইন আউট">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="admin-stack">
+        <div id="ownerShortcutCard" class="card card-static owner-banner-card hidden">
+          <div>
+            <span class="badge-live"><span class="dot-live"></span> <span data-en="ADMIN ACCESS READY" data-bn="অ্যাডমিন অ্যাক্সেস সক্রিয়">ADMIN ACCESS READY</span></span>
+            <h3 style="margin-top:8px;" data-en="Owner Control Panel Unlocked" data-bn="অ্যাডমিন প্যানেল আনলক হয়েছে">Owner Control Panel Unlocked</h3>
+            <p data-en="Manage packs, edit prices, switch MANUAL/AUTO approvals, and generate voucher codes." data-bn="প্যাক ও প্রাইস এডিট, নতুন প্যাক যোগ, MANUAL/AUTO অ্যাপ্রুভাল এবং ভাউচার কোড পরিচালনা করুন।">
+              Manage packs, edit prices, switch MANUAL/AUTO approvals, and generate voucher codes.
+            </p>
+          </div>
+          <a href="admin.html" class="btn btn-emerald" data-en="Open Admin Panel" data-bn="অ্যাডমিন প্যানেল খুলুন">Open Admin Panel</a>
+        </div>
+
+        <div class="card card-static">
+          <h3 data-en="Your Current Plan" data-bn="আপনার বর্তমান প্ল্যান">Your Current Plan</h3>
+          <p id="userPlanDetails" style="margin-top:4px;"></p>
+        </div>
+
+        <div id="livePaymentStrip" class="payment-strip hidden"></div>
+
+        <div class="card card-static">
+          <h3 data-en="Redeem 24/7 Activation / Voucher Code" data-bn="২৪/৭ ভাউচার কোড দিয়ে আনলক করুন">Redeem 24/7 Activation / Voucher Code</h3>
+          <p style="margin-bottom:14px;" data-en="Have an activation code? Enter it below to unlock Premium immediately across all your paired phones." data-bn="আপনার কাছে অ্যাক্টিভেশন কোড থাকলে নিচে লিখে দিন — সাথে সাথেই আপনার সব ফোনে Premium চালু হবে।">
+            Have an activation code? Enter it below to unlock Premium immediately across all your paired phones.
+          </p>
+          <form id="userVoucherForm" class="form-grid-2" style="align-items:end;">
+            <div class="field">
+              <label for="userVoucherInput" data-en="Voucher Code" data-bn="ভাউচার কোড">Voucher Code</label>
+              <input id="userVoucherInput" type="text" maxlength="32" required placeholder="MIRZA2026" />
+            </div>
+            <div>
+              <button type="submit" class="btn btn-emerald" data-en="Activate Voucher Now" data-bn="কোড অ্যাক্টিভেট করুন">Activate Voucher Now</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-static">
+          <h3 data-en="Submit Payment TrxID for Premium" data-bn="Premium-এর জন্য পেমেন্ট TrxID সাবমিট করুন">Submit Payment TrxID for Premium</h3>
+          <p style="margin-bottom:14px;" data-en="Select a pack, send payment to the number above, and submit your Transaction ID." data-bn="প্যাক বেছে নিয়ে উপরের নম্বরে পেমেন্ট করুন এবং আপনার Transaction ID নিচে সাবমিট করুন।">
+            Select a pack, send payment to the number above, and submit your Transaction ID.
+          </p>
+          <form id="userUpgradeForm" class="admin-stack" style="gap:14px;">
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="userPlanSelect" data-en="Choose Premium Pack" data-bn="প্রিমিয়াম প্যাক বেছে নিন">Choose Premium Pack</label>
+                <select id="userPlanSelect"></select>
+              </div>
+              <div class="field">
+                <label for="userPayMethod" data-en="Payment Method" data-bn="পেমেন্ট মাধ্যম">Payment Method</label>
+                <select id="userPayMethod">
+                  <option value="BKASH">bKash</option>
+                  <option value="NAGAD">Nagad</option>
+                  <option value="ROCKET">Rocket</option>
+                  <option value="DIRECT">Direct</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="userTrxId" data-en="Transaction ID (TrxID)" data-bn="ট্রানজেকশন আইডি (TrxID)">Transaction ID (TrxID)</label>
+                <input id="userTrxId" type="text" maxlength="80" required placeholder="e.g. BL9K38XP12" />
+              </div>
+              <div class="field">
+                <label for="userSenderPhone" data-en="Sender Number (Optional)" data-bn="প্রেরকের নম্বর (ঐচ্ছিক)">Sender Number (Optional)</label>
+                <input id="userSenderPhone" type="text" maxlength="32" placeholder="01XXXXXXXXX" />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary" data-en="Submit Upgrade Request" data-bn="আপগ্রেড রিকোয়েস্ট পাঠান">Submit Upgrade Request</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-static">
+          <h3 style="margin-bottom:12px;" data-en="My Payment Requests" data-bn="আমার পেমেন্ট রিকোয়েস্টসমূহ">My Payment Requests</h3>
+          <div id="userRequestsList" class="admin-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MirzaViewer</strong> &bull; <span data-en="Smart Remote Monitoring &amp; Security" data-bn="স্মার্ট রিমোট মনিটরিং ও সিকিউরিটি">Smart Remote Monitoring &amp; Security</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
