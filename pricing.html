@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free vs Premium Pricing — MirzaViewer</title>
+  <meta name="description" content="Live Free and Premium subscription packs for MirzaViewer Android Security &amp; Monitoring." />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("mirza_site_theme") === "light" ? "light" : "dark");</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="pricing">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MirzaViewer Home">
+        <span class="brand-mark">MV</span>
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" class="active-link" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Dark or Light Mode">&#9728;&#65039;</button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <a href="account.html" id="topLoginBtn" class="btn btn-primary nav-login-btn" data-en="Login" data-bn="লগইন">Login</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="pill">
+          <span class="dot-live"></span>
+          <span data-en="LIVE CLOUD PRICING" data-bn="লাইভ ক্লাউড প্রাইসিং">LIVE CLOUD PRICING</span>
+        </div>
+        <h1 data-en="Live Free &amp; Premium Packs" data-bn="লাইভ ফ্রি ও প্রিমিয়াম প্যাকসমূহ">Live Free &amp; Premium Packs</h1>
+        <p data-en="Install MirzaViewer and start free immediately. Sign in anytime from the top Login button to redeem a 24/7 voucher code or submit your payment TrxID." data-bn="অ্যাপ ইনস্টল করেই ফ্রিতে শুরু করুন। উপরের Login বাটনে ক্লিক করে ২৪/৭ ভাউচার কোড বা TrxID দিয়ে সহজেই Premium চালু করুন।">
+          Install MirzaViewer and start free immediately. Sign in anytime from the top Login button to redeem a 24/7 voucher code or submit your payment TrxID.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="dynamicPricingGrid" class="pricing-grid"></div>
+        <div id="livePaymentStrip" class="payment-strip hidden"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Capability" data-bn="ফিচার / সুবিধা">Capability</th>
+                <th data-en="Free Plan" data-bn="ফ্রি প্ল্যান">Free Plan</th>
+                <th data-en="Premium Plan" data-bn="প্রিমিয়াম প্ল্যান">Premium Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Paired Cameras" data-bn="পেয়ার করা ক্যামেরা">Paired Cameras</td>
+                <td id="tblFreeCameras">1 Camera</td>
+                <td data-en="Unlimited" data-bn="আনলিমিটেড">Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Live Video Session Duration" data-bn="লাইভ ভিডিও সেশন সময়">Live Video Session Duration</td>
+                <td id="tblFreeLive">15 min preview</td>
+                <td data-en="24/7 Unlimited" data-bn="২৪/৭ আনলিমিটেড">24/7 Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Always-On Microphone Audio" data-bn="Always-On মাইক্রোফোন অডিও">Always-On Microphone Audio</td>
+                <td id="tblFreeMic">10 min preview</td>
+                <td data-en="24/7 Unlimited" data-bn="২৪/৭ আনলিমিটেড">24/7 Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Streaming Quality" data-bn="ভিডিও কোয়ালিটি">Streaming Quality</td>
+                <td>360p / 480p</td>
+                <td>360p / 480p / 720p / 1080p HD</td>
+              </tr>
+              <tr>
+                <td data-en="Live Screen &amp; Remote App Control" data-bn="লাইভ স্ক্রিন ও রিমোট কন্ট্রোল">Live Screen &amp; Remote App Control</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+              <tr>
+                <td data-en="Remote Photos/Videos Auto-Sync &amp; Google Photos" data-bn="রিমোট ছবি/ভিডিও অটো-সিঙ্ক ও Google Photos">Remote Photos/Videos Auto-Sync &amp; Google Photos</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+              <tr>
+                <td data-en="Special Access Controls (Lock, Brightness, Media)" data-bn="স্পেশাল অ্যাক্সেস কন্ট্রোল">Special Access Controls (Lock, Brightness, Media)</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>MirzaViewer</strong> &bull; <span data-en="Smart Remote Monitoring &amp; Security" data-bn="স্মার্ট রিমোট মনিটরিং ও সিকিউরিটি">Smart Remote Monitoring &amp; Security</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="faq.html" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+        <a href="terms.html" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলি">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
