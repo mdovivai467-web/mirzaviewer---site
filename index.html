@@ -3,32 +3,484 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MirzaViewer — Remote Camera Monitoring</title>
-  <style>
-    body{margin:0;font-family:Arial,sans-serif;background:#030b1d;color:#eaf2ff;line-height:1.6}
-    .wrap{max-width:760px;margin:0 auto;padding:48px 20px}
-    h1{font-size:38px;margin:0 0 8px}
-    h1 span{color:#00d9ff}
-    .card{background:#091833;border:1px solid rgba(0,217,255,.35);border-radius:16px;padding:24px;margin-top:24px}
-    a{color:#00d9ff;text-decoration:none}
-  </style>
+  <title>MirzaViewer — Smart Android Security Camera, Live Screen &amp; Remote Monitor</title>
+  <meta name="description" content="Turn any spare Android phone into a 24/7 smart CCTV camera with Always-On Microphone, Live Screen Control, Auto-Sync Photos, and Free &amp; Premium plans." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>Mirza<span>Viewer</span></h1>
-    <p>Smart Remote Camera Monitoring &amp; Security App for Android.</p>
-    <div class="card">
-      <h2>About MirzaViewer</h2>
-      <p>MirzaViewer lets you turn a spare Android phone into a live security camera and monitor it securely from your viewer device using encrypted pairing and Firebase Authentication.</p>
-      <ul>
-        <li>Google Sign-In &amp; Email/Password authentication</li>
-        <li>Camera Mode &amp; Viewer Mode with live QR pairing</li>
-        <li>One-way audio monitoring &amp; motion alert notifications</li>
-        <li>Local recordings &amp; biometric app lock</li>
-      </ul>
-      <p>Support: <a href="mailto:mdovivai467@gmail.com">mdovivai467@gmail.com</a></p>
-      <p><a href="./privacy.html">Privacy Policy</a></p>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="MirzaViewer Home">
+        <span class="brand-mark">MV</span>
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#features" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="#pricing" data-en="Free vs Premium" data-bn="ফ্রি ও প্রিমিয়াম">Free vs Premium</a>
+        <a href="#download" data-en="Download &amp; Activate" data-bn="ডাউনলোড ও অ্যাক্টিভেশন">Download &amp; Activate</a>
+        <a href="#faq" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
+        <a href="privacy.html" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <a
+          href="https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary btn-sm"
+          data-apk-download
+          data-en="Get APK"
+          data-bn="APK ডাউনলোড"
+        >Get APK</a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="dot-live"></span>
+            <span data-en="Android 7.0 – 15+ • End-to-End WebRTC + Zero-Trust Pairing" data-bn="Android 7.0 – 15+ • এন্ড-টু-এন্ড WebRTC ও জিরো-ট্রাস্ট পেয়ারিং">
+              Android 7.0 – 15+ • End-to-End WebRTC + Zero-Trust Pairing
+            </span>
+          </div>
+          <h1>
+            <span data-en="Turn Your Spare Phone Into a " data-bn="পুরনো অ্যান্ড্রয়েড ফোনকে বানিয়ে ফেলুন ">Turn Your Spare Phone Into a </span>
+            <span class="highlight" data-en="24/7 Smart Security Hub" data-bn="২৪/৭ স্মার্ট সিকিউরিটি হাব">24/7 Smart Security Hub</span>
+          </h1>
+          <p class="hero-sub" data-en="Live HD CCTV streaming, Always-On Microphone even when video &amp; screen are off, Remote Screen Control, Auto-Sync Photos/Videos, and Google Photos direct upload — all from one lightweight Android app." data-bn="লাইভ HD CCTV স্ট্রিমিং, ভিডিও ও স্ক্রিন বন্ধ থাকলেও Always-On মাইক্রোফোন, লাইভ রিমোট স্ক্রিন কন্ট্রোল, অটো-সিঙ্ক ছবি/ভিডিও ও সরাসরি Google Photos আপলোড — সব এক অ্যাপেই।">
+            Live HD CCTV streaming, Always-On Microphone even when video &amp; screen are off, Remote Screen Control, Auto-Sync Photos/Videos, and Google Photos direct upload — all from one lightweight Android app.
+          </p>
+
+          <div class="hero-ctas">
+            <a
+              href="https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+              data-apk-download
+              data-en="Download Official APK (Free Start)"
+              data-bn="অফিসিয়াল APK ডাউনলোড (ফ্রি শুরু)"
+            >Download Official APK (Free Start)</a>
+            <a
+              href="#pricing"
+              class="btn btn-outline"
+              data-en="Compare Free vs Premium"
+              data-bn="ফ্রি ও প্রিমিয়াম প্ল্যান দেখুন"
+            >Compare Free vs Premium</a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item"><strong>&#10003;</strong> <span data-en="Start Free with 1 Camera" data-bn="১টি ক্যামেরায় সম্পূর্ণ ফ্রি">Start Free with 1 Camera</span></div>
+            <div class="trust-item"><strong>&#10003;</strong> <span data-en="Owner-Verified Encryption" data-bn="মালিক-সম্মতি ও এনক্রিপটেড">Owner-Verified Encryption</span></div>
+            <div class="trust-item"><strong>&#10003;</strong> <span data-en="Direct Support: mdovivai467@gmail.com" data-bn="সাপোর্ট: mdovivai467@gmail.com">Direct Support: mdovivai467@gmail.com</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="MirzaViewer Live Control Overview">
+          <div class="phone-topbar">
+            <span class="badge-live"><span class="dot-live"></span> <span data-en="CAMERA ONLINE" data-bn="ক্যামেরা অনলাইন">CAMERA ONLINE</span></span>
+            <span class="badge-pro" data-en="FREEMIUM • PRO READY" data-bn="ফ্রিমিয়াম • PRO প্রস্তুত">FREEMIUM • PRO READY</span>
+          </div>
+          <div class="preview-viewport">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:1rem;" data-en="Living Room Camera" data-bn="লিভিং রুম ক্যামেরা">Living Room Camera</strong>
+              <span style="color:var(--cyan);font-size:0.82rem;font-weight:700;">1080p • DTLS-SRTP</span>
+            </div>
+            <div class="telemetry-row">
+              <div class="telemetry-box">
+                <span class="val">92%</span>
+                <span class="lbl" data-en="Battery" data-bn="ব্যাটারি">Battery</span>
+              </div>
+              <div class="telemetry-box">
+                <span class="val">Wi-Fi</span>
+                <span class="lbl" data-en="Low Latency" data-bn="লো ল্যাটেন্সি">Low Latency</span>
+              </div>
+              <div class="telemetry-box">
+                <span class="val">LIVE</span>
+                <span class="lbl" data-en="Always-On Mic" data-bn="অলওয়েজ-অন মাইক">Always-On Mic</span>
+              </div>
+            </div>
+          </div>
+          <div class="mini-status-list">
+            <div class="mini-status-item">
+              <span data-en="Live Screen Mirroring &amp; Touch Control" data-bn="লাইভ স্ক্রিন মিররিং ও রিমোট কন্ট্রোল">Live Screen Mirroring &amp; Touch Control</span>
+              <span class="state">PRO</span>
+            </div>
+            <div class="mini-status-item">
+              <span data-en="P2P Auto-Sync Photos &amp; Videos" data-bn="P2P অটো-সিঙ্ক ছবি ও ভিডিও">P2P Auto-Sync Photos &amp; Videos</span>
+              <span class="state">PRO</span>
+            </div>
+            <div class="mini-status-item">
+              <span data-en="1 Camera + Live Audio &amp; Motion Alerts" data-bn="১টি ক্যামেরা + অডিও ও মোশন অ্যালার্ট">1 Camera + Live Audio &amp; Motion Alerts</span>
+              <span class="state" data-en="FREE" data-bn="ফ্রি">FREE</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-en="Built for Real-World 24/7 Monitoring" data-bn="২৪/৭ নিরবচ্ছিন্ন মনিটরিংয়ের জন্য নির্মিত">Built for Real-World 24/7 Monitoring</h2>
+          <p data-en="Every tool inside MirzaViewer runs natively on Android with explicit Camera Phone consent, hardware optimization, and zero-trust Firebase pairing." data-bn="ক্যামেরা ফোনের স্পষ্ট সম্মতি, হার্ডওয়্যার অপটিমাইজেশন ও জিরো-ট্রাস্ট ফায়ারবেস পেয়ারিংসহ প্রতিটি ফিচার সম্পূর্ণ নেটিভ।">
+            Every tool inside MirzaViewer runs natively on Android with explicit Camera Phone consent, hardware optimization, and zero-trust Firebase pairing.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon">&#128249;</div>
+            <h3>
+              <span data-en="24/7 Live CCTV" data-bn="২৪/৭ লাইভ CCTV">24/7 Live CCTV</span>
+            </h3>
+            <p data-en="Low-latency WebRTC video with STUN/TURN fallback, front/back lens switch, torch toggle, and pinch-to-zoom fullscreen." data-bn="STUN/TURN সাপোর্টসহ লো-ল্যাটেন্সি WebRTC ভিডিও, ফ্রন্ট/ব্যাক লেন্স সুইচ, ফ্ল্যাশ ও পিঞ্চ-টু-জুম।">
+              Low-latency WebRTC video with STUN/TURN fallback, front/back lens switch, torch toggle, and pinch-to-zoom fullscreen.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#127908;</div>
+            <h3>
+              <span data-en="Always-On Microphone" data-bn="অলওয়েজ-অন মাইক্রোফোন">Always-On Microphone</span>
+            </h3>
+            <p data-en="Listen live from your Viewer phone even when Camera Video and Remote Screen Control are completely turned OFF." data-bn="লাইভ ক্যামেরা ভিডিও এবং রিমোট স্ক্রিন কন্ট্রোল বন্ধ থাকা অবস্থাতেও সরাসরি অডিও শুনুন।">
+              Listen live from your Viewer phone even when Camera Video and Remote Screen Control are completely turned OFF.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#128241;</div>
+            <h3>
+              <span data-en="Live Screen Control" data-bn="লাইভ স্ক্রিন কন্ট্রোল">Live Screen Control</span>
+              <span class="badge-pro">PRO</span>
+            </h3>
+            <p data-en="View the Camera Phone's real Android screen, open apps, scroll, read screen text, and run remote touch gestures." data-bn="ক্যামেরা ফোনের আসল স্ক্রিন লাইভ দেখুন, অ্যাপ খুলুন, স্ক্রল করুন, স্ক্রিনের লেখা পড়ুন ও টাচ কন্ট্রোল করুন।">
+              View the Camera Phone's real Android screen, open apps, scroll, read screen text, and run remote touch gestures.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#128193;</div>
+            <h3>
+              <span data-en="Auto-Sync Media P2P" data-bn="অটো-সিঙ্ক মিডিয়া P2P">Auto-Sync Media P2P</span>
+              <span class="badge-pro">PRO</span>
+            </h3>
+            <p data-en="Automatically sync existing and newly captured photos &amp; videos to your Viewer phone—no repeated manual sync needed." data-bn="ক্যামেরা ফোনের পুরনো ও নতুন তোলা সব ছবি ও ভিডিও স্বয়ংক্রিয়ভাবে ভিউয়ার ফোনে সিঙ্ক হয়ে যাবে।">
+              Automatically sync existing and newly captured photos &amp; videos to your Viewer phone—no repeated manual sync needed.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#9729;&#65039;</div>
+            <h3>
+              <span data-en="Direct Google Photos" data-bn="সরাসরি Google Photos">Direct Google Photos</span>
+              <span class="badge-pro">PRO</span>
+            </h3>
+            <p data-en="Select files remotely and upload straight from the Camera Phone to your Google Photos cloud using zero Viewer storage." data-bn="ভিউয়ার ফোনের স্টোরেজ খরচ না করেই সরাসরি ক্যামেরা ফোন থেকে আপনার Google Photos অ্যাকাউন্টে আপলোড করুন।">
+              Select files remotely and upload straight from the Camera Phone to your Google Photos cloud using zero Viewer storage.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#128276;</div>
+            <h3>
+              <span data-en="Motion &amp; App Alerts" data-bn="মোশন ও অ্যাপ অ্যালার্ট">Motion &amp; App Alerts</span>
+            </h3>
+            <p data-en="Instant motion detection snapshots + auto-clips, plus optional owner-approved remote app notification forwarding." data-bn="তাৎক্ষণিক মোশন ডিটেকশন অ্যালার্ট, অটো-ক্লিপ এবং মালিকের সম্মতিতে রিমোট অ্যাপ নোটিফিকেশন ফরওয়ার্ডিং।">
+              Instant motion detection snapshots + auto-clips, plus optional owner-approved remote app notification forwarding.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#9881;&#65039;</div>
+            <h3>
+              <span data-en="3 Special Access Tools" data-bn="৩টি স্পেশাল অ্যাক্সেস">3 Special Access Tools</span>
+              <span class="badge-pro">PRO</span>
+            </h3>
+            <p data-en="Opt-in Device Admin remote lock, brightness/ringer/volume controls, and remote media gallery management." data-bn="সম্মতিসাপেক্ষ রিমোট স্ক্রিন লক, ব্রাইটনেস/রিঙ্গার/ভলিউম কন্ট্রোল ও রিমোট মিডিয়া ম্যানেজমেন্ট।">
+              Opt-in Device Admin remote lock, brightness/ringer/volume controls, and remote media gallery management.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#128274;</div>
+            <h3>
+              <span data-en="Zero-Trust &amp; Biometric" data-bn="জিরো-ট্রাস্ট ও বায়োমেট্রিক">Zero-Trust &amp; Biometric</span>
+            </h3>
+            <p data-en="6-digit QR/code pairing with owner approval, one-tap viewer revoke, and fingerprint lock on sensitive privacy settings." data-bn="৬-সংখ্যার QR/কোড পেয়ারিং, ১-ট্যাপ অ্যাক্সেস বাতিল ও প্রাইভেসি সেটিংসে ফিঙ্গারপ্রিন্ট লক।">
+              6-digit QR/code pairing with owner approval, one-tap viewer revoke, and fingerprint lock on sensitive privacy settings.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Freemium Plans & Comparison -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-en="Simple Free &amp; Premium Plans" data-bn="সহজ ফ্রি ও প্রিমিয়াম প্ল্যান">Simple Free &amp; Premium Plans</h2>
+          <p data-en="Install MirzaViewer and start for free right away. Upgrade whenever you need multiple cameras, 1080p HD, 24/7 uninterrupted sessions, or Live Screen &amp; Auto-Sync." data-bn="অ্যাপ ইনস্টল করেই ফ্রিতে শুরু করুন। একাধিক ক্যামেরা, 1080p HD, ২৪/৭ আনলিমিটেড সেশন বা লাইভ স্ক্রিন ও অটো-সিঙ্ক লাগলে Premium আনলক করুন।">
+            Install MirzaViewer and start for free right away. Upgrade whenever you need multiple cameras, 1080p HD, 24/7 uninterrupted sessions, or Live Screen &amp; Auto-Sync.
+          </p>
+        </div>
+
+        <div class="pricing-controls" role="group" aria-label="Billing cycle selector">
+          <button type="button" class="cycle-btn active" data-cycle="monthly" data-en="Monthly" data-bn="মাসিক">Monthly</button>
+          <button type="button" class="cycle-btn" data-cycle="yearly" data-en="Yearly (Save 33%)" data-bn="বার্ষিক (৩৩% সাশ্রয়)">Yearly (Save 33%)</button>
+          <button type="button" class="cycle-btn" data-cycle="lifetime" data-en="Lifetime" data-bn="লাইফটাইম">Lifetime</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card pricing-card">
+            <div>
+              <span class="pill" style="margin-bottom:10px;" data-en="STARTER" data-bn="স্টার্টার">STARTER</span>
+              <h3 style="font-size:1.45rem;" data-en="Free Plan" data-bn="ফ্রি প্ল্যান">Free Plan</h3>
+            </div>
+            <div class="price-row">
+              <span class="price-main" data-en="৳0" data-bn="৳০">৳0</span>
+              <span class="price-alt" data-en="Free forever • No card needed" data-bn="চিরদিন ফ্রি • কার্ড লাগবে না">Free forever • No card needed</span>
+            </div>
+            <ul class="check-list">
+              <li><span class="check-ok">&#10003;</span> <span data-en="1 Paired Camera Phone" data-bn="সর্বোচ্চ ১টি ক্যামেরা ফোন পেয়ারিং">1 Paired Camera Phone</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="360p &amp; 480p Live Video (15 min per session)" data-bn="360p ও 480p লাইভ ভিডিও (সেশন প্রতি ১৫ মিনিট)">360p &amp; 480p Live Video (15 min per session)</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="Always-On Microphone Preview (10 min per session)" data-bn="Always-On মাইক্রোফোন প্রিভিউ (সেশন প্রতি ১০ মিনিট)">Always-On Microphone Preview (10 min per session)</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="Local Recordings, Motion Alerts &amp; QR Pairing" data-bn="লোকাল রেকর্ডিং, মোশন অ্যালার্ট ও QR পেয়ারিং">Local Recordings, Motion Alerts &amp; QR Pairing</span></li>
+              <li><span class="check-limit">&#8226;</span> <span data-en="720p/1080p HD, Live Screen &amp; Auto-Sync locked to PRO" data-bn="720p/1080p HD, লাইভ স্ক্রিন ও অটো-সিঙ্ক PRO-তে">720p/1080p HD, Live Screen &amp; Auto-Sync locked to PRO</span></li>
+            </ul>
+            <a
+              href="https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline"
+              data-apk-download
+              data-en="Download Free APK"
+              data-bn="ফ্রি APK ডাউনলোড করুন"
+            >Download Free APK</a>
+          </div>
+
+          <div class="card pricing-card featured">
+            <div>
+              <span class="badge-pro" style="margin-bottom:10px;" data-en="MOST POPULAR • UNLIMITED" data-bn="সর্বাধিক জনপ্রিয় • আনলিমিটেড">MOST POPULAR • UNLIMITED</span>
+              <h3 style="font-size:1.45rem;" data-en="MirzaViewer Premium" data-bn="MirzaViewer প্রিমিয়াম">MirzaViewer Premium</h3>
+            </div>
+            <div class="price-row">
+              <span class="price-main" id="proPriceMain">৳149</span>
+              <span class="price-alt" id="proPriceAlt">($1.99)</span>
+              <span class="price-alt" id="proPricePeriod">/ month</span>
+            </div>
+            <ul class="check-list">
+              <li><span class="check-ok">&#10003;</span> <span data-en="Unlimited Paired Cameras across devices" data-bn="আনলিমিটেড ক্যামেরা ফোন পেয়ারিং">Unlimited Paired Cameras across devices</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="24/7 Uninterrupted Live Video &amp; Always-On Mic" data-bn="২৪/৭ নিরবচ্ছিন্ন লাইভ ভিডিও ও Always-On মাইক">24/7 Uninterrupted Live Video &amp; Always-On Mic</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="Crisp 720p HD &amp; 1080p Full HD Streaming" data-bn="পরিষ্কার 720p HD ও 1080p ফুল HD স্ট্রিমিং">Crisp 720p HD &amp; 1080p Full HD Streaming</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="Live Screen Mirroring &amp; Remote Touch/Text Control" data-bn="লাইভ স্ক্রিন মিররিং ও রিমোট টাচ/টেক্সট কন্ট্রোল">Live Screen Mirroring &amp; Remote Touch/Text Control</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="Auto-Sync Photos/Videos + Direct Google Photos Upload" data-bn="ছবি/ভিডিও অটো-সিঙ্ক + সরাসরি Google Photos আপলোড">Auto-Sync Photos/Videos + Direct Google Photos Upload</span></li>
+              <li><span class="check-ok">&#10003;</span> <span data-en="3 Special Access Controls + Remote App Notifications" data-bn="৩টি স্পেশাল অ্যাক্সেস ও রিমোট অ্যাপ নোটিফিকেশন">3 Special Access Controls + Remote App Notifications</span></li>
+            </ul>
+            <a
+              href="#download"
+              class="btn btn-primary"
+              data-en="How to Unlock Premium"
+              data-bn="কিভাবে Premium আনলক করবেন"
+            >How to Unlock Premium</a>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-en="Capability" data-bn="ফিচার / সুবিধা">Capability</th>
+                <th data-en="Free Plan" data-bn="ফ্রি প্ল্যান">Free Plan</th>
+                <th data-en="Premium Plan" data-bn="প্রিমিয়াম প্ল্যান">Premium Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-en="Paired Cameras" data-bn="পেয়ার করা ক্যামেরা">Paired Cameras</td>
+                <td data-en="1 Camera" data-bn="১টি ক্যামেরা">1 Camera</td>
+                <td data-en="Unlimited" data-bn="আনলিমিটেড">Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Live Video Session Duration" data-bn="লাইভ ভিডিও সেশন সময়">Live Video Session Duration</td>
+                <td data-en="15 min preview" data-bn="১৫ মিনিট প্রিভিউ">15 min preview</td>
+                <td data-en="24/7 Unlimited" data-bn="২৪/৭ আনলিমিটেড">24/7 Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Always-On Microphone Audio" data-bn="Always-On মাইক্রোফোন অডিও">Always-On Microphone Audio</td>
+                <td data-en="10 min preview" data-bn="১০ মিনিট প্রিভিউ">10 min preview</td>
+                <td data-en="24/7 Unlimited" data-bn="২৪/৭ আনলিমিটেড">24/7 Unlimited</td>
+              </tr>
+              <tr>
+                <td data-en="Streaming Quality" data-bn="ভিডিও কোয়ালিটি">Streaming Quality</td>
+                <td>360p / 480p</td>
+                <td>360p / 480p / 720p / 1080p HD</td>
+              </tr>
+              <tr>
+                <td data-en="Live Screen &amp; Remote App Control" data-bn="লাইভ স্ক্রিন ও রিমোট কন্ট্রোল">Live Screen &amp; Remote App Control</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+              <tr>
+                <td data-en="Remote Photos/Videos Auto-Sync &amp; Google Photos" data-bn="রিমোট ছবি/ভিডিও অটো-সিঙ্ক ও Google Photos">Remote Photos/Videos Auto-Sync &amp; Google Photos</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+              <tr>
+                <td data-en="Special Access Controls (Lock, Brightness, Media)" data-bn="স্পেশাল অ্যাক্সেস কন্ট্রোল">Special Access Controls (Lock, Brightness, Media)</td>
+                <td data-en="Locked" data-bn="লকড">Locked</td>
+                <td data-en="Unlocked" data-bn="আনলকড">Unlocked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Activation Guide -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-en="Download &amp; Activate in 4 Easy Steps" data-bn="৪টি সহজ ধাপে ডাউনলোড ও অ্যাক্টিভেশন">Download &amp; Activate in 4 Easy Steps</h2>
+          <p data-en="Every MirzaViewer APK is distributed through official GitHub Releases and verified cleanly with Firebase Auth." data-bn="প্রতিটি MirzaViewer APK অফিসিয়াল GitHub Releases থেকে ডাউনলোড হয় এবং Firebase Auth দিয়ে সুরক্ষিত থাকে।">
+            Every MirzaViewer APK is distributed through official GitHub Releases and verified cleanly with Firebase Auth.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-en="Download Official APK" data-bn="APK ডাউনলোড করুন">Download Official APK</h3>
+            <p data-en="Tap Download Official APK to get the latest signed release from GitHub Releases and install on your Android phones." data-bn="GitHub Releases থেকে সর্বশেষ APK ডাউনলোড করে আপনার ক্যামেরা ও ভিউয়ার ফোনে ইনস্টল করুন।">
+              Tap Download Official APK to get the latest signed release from GitHub Releases and install on your Android phones.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-en="Sign In &amp; Test Free" data-bn="সাইন ইন ও ফ্রি টেস্ট">Sign In &amp; Test Free</h3>
+            <p data-en="Sign in with Google or Email/Password. Pair 1 Camera Phone immediately using the Free Plan to verify live audio &amp; video." data-bn="Google বা Email দিয়ে সাইন ইন করুন। ফ্রি প্ল্যানে সাথে সাথেই ১টি ক্যামেরা পেয়ার করে লাইভ ভিডিও ও অডিও টেস্ট করুন।">
+              Sign in with Google or Email/Password. Pair 1 Camera Phone immediately using the Free Plan to verify live audio &amp; video.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3 data-en="Submit TrxID in App" data-bn="অ্যাপে TrxID সাবমিট করুন">Submit TrxID in App</h3>
+            <p data-en="Open Plan &amp; Premium inside the app, copy your Account UID, complete payment (bKash/Nagad/Rocket), and submit your Transaction ID." data-bn="অ্যাপের Plan &amp; Premium-এ গিয়ে Account UID কপি করুন, bKash/Nagad/Rocket-এ পেমেন্ট করে ট্রানজেকশন আইডি সাবমিট করুন।">
+              Open Plan &amp; Premium inside the app, copy your Account UID, complete payment (bKash/Nagad/Rocket), and submit your Transaction ID.
+            </p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3 data-en="Instant Cloud Unlock" data-bn="তাৎক্ষণিক প্রিমিয়াম আনলক">Instant Cloud Unlock</h3>
+            <p data-en="Once verified, your account upgrades automatically across all your paired phones in real time — no reinstall required." data-bn="ভেরিফিকেশন সম্পন্ন হওয়া মাত্রই কোনো পুনরায় ইনস্টল ছাড়াই আপনার সব ফোনে রিয়েল-টাইমে Premium আনলক হয়ে যাবে।">
+              Once verified, your account upgrades automatically across all your paired phones in real time — no reinstall required.
+            </p>
+          </div>
+        </div>
+
+        <div class="activation-box">
+          <div>
+            <h3 style="margin-bottom:4px;" data-en="Ready to Install or Need Priority Activation?" data-bn="অ্যাপ ডাউনলোড বা দ্রুত প্রিমিয়াম অ্যাক্টিভেশন প্রয়োজন?">Ready to Install or Need Priority Activation?</h3>
+            <p style="color:var(--text-muted);font-size:0.94rem;" data-en="Official APK Downloads on GitHub Releases • Direct Activation Support: mdovivai467@gmail.com" data-bn="GitHub Releases থেকে অফিসিয়াল APK ডাউনলোড করুন • সরাসরি সাপোর্ট: mdovivai467@gmail.com">
+              Official APK Downloads on GitHub Releases • Direct Activation Support: mdovivai467@gmail.com
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a
+              href="https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-emerald"
+              data-apk-download
+              data-en="Download APK Now"
+              data-bn="এখনই APK ডাউনলোড করুন"
+            >Download APK Now</a>
+            <button type="button" id="copySupportEmailBtn" class="btn btn-outline" data-en="Copy Support Email" data-bn="সাপোর্ট ইমেইল কপি করুন">
+              Copy Support Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-en="Frequently Asked Questions" data-bn="সচরাচর জিজ্ঞাসিত প্রশ্ন">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span data-en="Does MirzaViewer work when the Camera Phone screen is locked or off?" data-bn="ক্যামেরা ফোনের স্ক্রিন বন্ধ বা লক থাকলে কি কাজ করে?">Does MirzaViewer work when the Camera Phone screen is locked or off?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-en="Yes. Camera Mode, Always-On Microphone, Auto-Sync Media, and Motion Alerts run inside Android foreground services with WakeLock/Wi-Fi lock so monitoring continues when the screen turns off." data-bn="হ্যাঁ। Camera Mode, Always-On Microphone, অটো-সিঙ্ক মিডিয়া এবং মোশন অ্যালার্ট WakeLock ও ফোরগ্রাউন্ড সার্ভিসে চলে, তাই স্ক্রিন অফ থাকলেও কাজ করে।">
+              Yes. Camera Mode, Always-On Microphone, Auto-Sync Media, and Motion Alerts run inside Android foreground services with WakeLock/Wi-Fi lock so monitoring continues when the screen turns off.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span data-en="Can I listen to the microphone even if live video and screen mirroring are off?" data-bn="লাইভ ক্যামেরা ও স্ক্রিন কন্ট্রোল বন্ধ থাকলে কি মাইক্রোফোন শোনা যায়?">Can I listen to the microphone even if live video and screen mirroring are off?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-en="Yes! Enable Always-On Microphone on the Camera Phone (with explicit persistent notification &amp; per-viewer toggle) and open Always-On Microphone on your Viewer Phone anytime." data-bn="হ্যাঁ! ক্যামেরা ফোনে Always-On Microphone চালু রাখলে ভিডিও এবং রিমোট স্ক্রিন কন্ট্রোল বন্ধ অবস্থাতেও ভিউয়ার ফোনের Always-On Microphone দিয়ে কথা শোনা যায়।">
+              Yes! Enable Always-On Microphone on the Camera Phone (with explicit persistent notification &amp; per-viewer toggle) and open Always-On Microphone on your Viewer Phone anytime.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span data-en="If I upgrade to Premium, does it unlock on both my Camera and Viewer phones?" data-bn="Premium নিলে কি ক্যামেরা ও ভিউয়ার দুই ফোনেই আনলক হয়?">If I upgrade to Premium, does it unlock on both my Camera and Viewer phones?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-en="Premium is linked securely to your Firebase Account UID. Any phone signed into that account syncs the Premium entitlement automatically in real time." data-bn="হ্যাঁ, Premium আপনার অ্যাকাউন্ট UID-এর সাথে যুক্ত থাকে। একই অ্যাকাউন্ট দিয়ে সাইন ইন করা আপনার ফোনে সাথে সাথেই Premium সক্রিয় হয়ে যায়।">
+              Premium is linked securely to your Firebase Account UID. Any phone signed into that account syncs the Premium entitlement automatically in real time.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span data-en="Is installation safe outside Google Play?" data-bn="GitHub Releases থেকে APK ইনস্টল করা কি নিরাপদ?">Is installation safe outside Google Play?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" data-en="Yes, when downloaded only from our official GitHub Releases page (mdovivai467-web/mirzaviewer---site). Android will ask once to Allow install from this source for your browser." data-bn="হ্যাঁ, আমাদের অফিসিয়াল GitHub Releases (mdovivai467-web/mirzaviewer---site) থেকে ডাউনলোড করলে এটি সম্পূর্ণ নিরাপদ।">
+              Yes, when downloaded only from our official GitHub Releases page (mdovivai467-web/mirzaviewer---site). Android will ask once to Allow install from this source for your browser.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>MirzaViewer</strong> &bull; <span data-en="Smart Remote Monitoring &amp; Security" data-bn="স্মার্ট রিমোট মনিটরিং ও সিকিউরিটি">Smart Remote Monitoring &amp; Security</span><br />
+        <span>Support: <a href="mailto:mdovivai467@gmail.com" style="color:var(--cyan);">mdovivai467@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/mdovivai467-web/mirzaviewer---site/releases/latest" target="_blank" rel="noopener" data-en="APK Releases" data-bn="APK রিলিজ">APK Releases</a>
+        <a href="privacy.html" data-en="Privacy Policy" data-bn="প্রাইভেসি পলিসি">Privacy Policy</a>
+        <a href="terms.html" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলি">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
