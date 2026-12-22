@@ -4,34 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — MirzaViewer</title>
-  <style>
-    body{margin:0;font-family:Arial,sans-serif;background:#030b1d;color:#eaf2ff;line-height:1.7}
-    .wrap{max-width:780px;margin:0 auto;padding:40px 20px}
-    h1,h2{color:#00d9ff}
-    a{color:#00d9ff}
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>Privacy Policy for MirzaViewer</h1>
-    <p><strong>Effective Date:</strong> December 20, 2026</p>
-    <p>MirzaViewer respects your privacy. This policy explains what data our Android app collects and how it is used.</p>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">MV</span>
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <a href="index.html" class="btn btn-outline btn-sm" data-en="Back to Home" data-bn="হোমে ফিরুন">Back to Home</a>
+      </div>
+    </div>
+  </header>
 
-    <h2>1. Information We Collect</h2>
-    <ul>
-      <li><strong>Account Information:</strong> When you sign in with Google or Email/Password (via Firebase Authentication), we receive your name, email address, and profile photo URL solely to authenticate your account and pair your Camera and Viewer devices.</li>
-      <li><strong>Camera &amp; Microphone:</strong> Used strictly during user-activated Camera Mode streaming and local recording. Audio is one-way (Camera to Viewer only).</li>
-      <li><strong>Location (Foreground Only):</strong> Used only while Camera Mode foreground service or device pairing is active to display camera device status/origin. We do not track location in the background.</li>
-      <li><strong>Storage &amp; Files:</strong> Optional All Files Access is used solely for user-consented remote photo/video sharing between your own paired devices.</li>
-      <li><strong>Notifications &amp; Biometrics:</strong> Used for motion/device alerts and on-device fingerprint/biometric lock.</li>
-    </ul>
+  <main class="legal-container">
+    <div class="pill">
+      <span class="dot-live"></span>
+      <span data-en="Effective Date: December 22, 2026" data-bn="কার্যকর তারিখ: ২২ ডিসেম্বর ২০২৬">Effective Date: December 22, 2026</span>
+    </div>
+    <h1 style="font-size:clamp(1.85rem,3.4vw,2.6rem);margin-bottom:10px;" data-en="Privacy Policy for MirzaViewer" data-bn="MirzaViewer প্রাইভেসি পলিসি">Privacy Policy for MirzaViewer</h1>
+    <p style="color:var(--text-muted);" data-en="MirzaViewer is designed strictly for user-consented personal device monitoring and security. This policy explains what data and device permissions the Android app uses and how your privacy is protected." data-bn="MirzaViewer শুধুমাত্র ব্যবহারকারীর স্পষ্ট সম্মতিতে ব্যক্তিগত ডিভাইস মনিটরিং ও নিরাপত্তার জন্য তৈরি। অ্যাপটি কোন তথ্য ও অনুমতি কীভাবে ব্যবহার করে তা এখানে স্পষ্টভাবে উল্লেখ করা হলো।">
+      MirzaViewer is designed strictly for user-consented personal device monitoring and security. This policy explains what data and device permissions the Android app uses and how your privacy is protected.
+    </p>
 
-    <h2>2. Data Sharing &amp; Storage</h2>
-    <p>We do not sell, rent, or trade your personal data. Authentication and device pairing metadata are securely handled by Google Firebase. Recordings stay on your own device unless you explicitly share them.</p>
+    <div class="legal-card">
+      <h2 data-en="1. Account &amp; Authentication Data" data-bn="১. অ্যাকাউন্ট ও অথেনটিকেশন তথ্য">1. Account &amp; Authentication Data</h2>
+      <ul>
+        <li data-en="Google Sign-In / Email Authentication (Firebase Auth): Collects your UID, email address, display name, and optional profile photo URL solely to authenticate your devices, authorize Camera-Viewer pairing, and track Free/Premium entitlements." data-bn="Google Sign-In বা Email অথেনটিকেশন (Firebase Auth): ডিভাইস যাচাই, ক্যামেরা-ভিউয়ার পেয়ারিং ও ফ্রি/প্রিমিয়াম প্ল্যান নিশ্চিত করতে আপনার UID, ইমেইল, নাম ও প্রোফাইল ছবির লিংক ব্যবহৃত হয়।">
+          Google Sign-In / Email Authentication (Firebase Auth): Collects your UID, email address, display name, and optional profile photo URL solely to authenticate your devices, authorize Camera-Viewer pairing, and track Free/Premium entitlements.
+        </li>
+      </ul>
 
-    <h2>3. Data Deletion &amp; Contact</h2>
-    <p>You may request deletion of your account and associated pairing data at any time by emailing <a href="mailto:mdovivai467@gmail.com">mdovivai467@gmail.com</a>.</p>
-    <p><a href="./">← Back to MirzaViewer Home</a></p>
-  </div>
+      <h2 data-en="2. Camera, Microphone &amp; Always-On Audio" data-bn="২. ক্যামেরা, মাইক্রোফোন ও Always-On অডিও">2. Camera, Microphone &amp; Always-On Audio</h2>
+      <ul>
+        <li data-en="Camera &amp; Audio: Activated strictly when you turn on Camera Mode or opt into Always-On Microphone. Streams flow peer-to-peer (WebRTC DTLS-SRTP) directly to viewers explicitly approved by the Camera Phone owner, with a persistent Android foreground notification always visible." data-bn="ক্যামেরা ও অডিও: কেবল আপনি Camera Mode বা Always-On Microphone চালু করলে এবং অনুমোদিত ভিউয়ার সংযুক্ত হলে কাজ করে। সব অডিও/ভিডিও এনক্রিপ্টেড WebRTC-তে চলে এবং ফোনে স্থায়ী নোটিফিকেশন দেখা যায়।">
+          Camera &amp; Audio: Activated strictly when you turn on Camera Mode or opt into Always-On Microphone. Streams flow peer-to-peer (WebRTC DTLS-SRTP) directly to viewers explicitly approved by the Camera Phone owner, with a persistent Android foreground notification always visible.
+        </li>
+      </ul>
+
+      <h2 data-en="3. Screen Mirroring, Accessibility &amp; Special Access" data-bn="৩. স্ক্রিন মিররিং, Accessibility ও স্পেশাল অ্যাক্সেস">3. Screen Mirroring, Accessibility &amp; Special Access</h2>
+      <ul>
+        <li data-en="MediaProjection &amp; AccessibilityService: Used strictly when the Camera Phone user manually enables Live Screen &amp; Remote Control in settings. Accessibility gestures (tap, swipe, global actions, text entry) execute only on explicit commands from an authorized Viewer with owner consent." data-bn="MediaProjection ও AccessibilityService: কেবল ক্যামেরা ফোনের মালিক সেটিংস থেকে Live Screen &amp; Remote Control চালু করলে এবং অনুমোদিত ভিউয়ার কমান্ড পাঠালে রিমোট স্ক্রিন ও জেসচার কাজ করে।">
+          MediaProjection &amp; AccessibilityService: Used strictly when the Camera Phone user manually enables Live Screen &amp; Remote Control in settings. Accessibility gestures (tap, swipe, global actions, text entry) execute only on explicit commands from an authorized Viewer with owner consent.
+        </li>
+        <li data-en="Special Access (Device Admin, Modify System Settings, Media Management): Disabled by default and strictly opt-in from the Special Access hub with dedicated consent toggles." data-bn="স্পেশাল অ্যাক্সেস (Device Admin, Modify System Settings, Media Management): ডিফল্টভাবে বন্ধ থাকে এবং মালিকের আলাদা সম্মতি ছাড়া কখনো সক্রিয় হয় না।">
+          Special Access (Device Admin, Modify System Settings, Media Management): Disabled by default and strictly opt-in from the Special Access hub with dedicated consent toggles.
+        </li>
+      </ul>
+
+      <h2 data-en="4. Files, Google Photos &amp; Notification Access" data-bn="৪. ফাইল অ্যাক্সেস, Google Photos ও নোটিফিকেশন">4. Files, Google Photos &amp; Notification Access</h2>
+      <ul>
+        <li data-en="All Files Access (Optional): Used solely for user-consented P2P Remote Photos &amp; Videos browsing/auto-sync between paired devices and optional direct upload to your connected Google Photos account." data-bn="All Files Access (ঐচ্ছিক): কেবল অনুমোদিত ভিউয়ারে আপনার ক্যামেরা ফোনের ছবি-ভিডিও P2P অটো-সিঙ্ক ও Google Photos আপলোডের জন্য ব্যবহৃত হয়।">
+          All Files Access (Optional): Used solely for user-consented P2P Remote Photos &amp; Videos browsing/auto-sync between paired devices and optional direct upload to your connected Google Photos account.
+        </li>
+        <li data-en="Notification Listener &amp; Location (Foreground Only): Notification forwarding requires manual OS access plus owner approval. Foreground location is collected only while Camera Mode or pairing is active to display camera device status." data-bn="Notification Listener ও লোকেশন: রিমোট নোটিফিকেশন ফরওয়ার্ডিংয়ের জন্য আলাদা সম্মতি প্রয়োজন। লোকেশন শুধু Camera Mode বা পেয়ারিং চালু থাকা অবস্থায় দেখানো হয়।">
+          Notification Listener &amp; Location (Foreground Only): Notification forwarding requires manual OS access plus owner approval. Foreground location is collected only while Camera Mode or pairing is active to display camera device status.
+        </li>
+      </ul>
+
+      <h2 data-en="5. Premium Activation Requests &amp; Data Deletion" data-bn="৫. প্রিমিয়াম অ্যাক্টিভেশন ও ডাটা ডিলিট">5. Premium Activation Requests &amp; Data Deletion</h2>
+      <p data-en="When you submit a Premium activation request inside the app, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data." data-bn="অ্যাপের মধ্যে Premium অ্যাক্টিভেশন রিকোয়েস্ট সাবমিট করলে আপনার UID, ইমেইল, প্ল্যান এবং ট্রানজেকশন আইডি শুধুমাত্র লাইসেন্স যাচাইয়ের জন্য সংরক্ষণ করা হয়। আমরা কখনোই ব্যক্তিগত তথ্য বিক্রি বা তৃতীয় পক্ষের সাথে শেয়ার করি না।">
+        When you submit a Premium activation request inside the app, your Account UID, email, plan cycle, payment method, and submitted transaction ID are stored in Firestore solely to verify and activate your license. We never sell, rent, or trade your personal data.
+      </p>
+      <p>
+        <span data-en="To request full account or pairing data deletion, email:" data-bn="আপনার অ্যাকাউন্ট বা সব ডাটা মুছে ফেলতে চাইলে যোগাযোগ করুন:">To request full account or pairing data deletion, email:</span>
+        <a href="mailto:mdovivai467@gmail.com" style="color:var(--cyan);font-weight:700;">mdovivai467@gmail.com</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 MirzaViewer</span>
+      <div class="footer-links">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="terms.html" data-en="Terms of Service" data-bn="ব্যবহারের শর্তাবলি">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
