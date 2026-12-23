@@ -1027,6 +1027,108 @@ tr:last-child td {
   transform: translateY(0);
 }
 
+/* Discount, Feature Picker, Batch Voucher & Merchant UI */
+.price-strike {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.discount-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--danger-text);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+}
+
+.discount-preview {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--emerald);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.feature-picker-box {
+  background: var(--row-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.feature-chips,
+.qty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-chip,
+.qty-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.feature-chip:hover,
+.qty-chip:hover {
+  border-color: var(--cyan);
+}
+
+.feature-chip.selected,
+.qty-chip.active {
+  background: rgba(0, 229, 255, 0.15);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.form-feedback {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.form-feedback.ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: var(--emerald);
+}
+
+.form-feedback.err {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: var(--danger-text);
+}
+
+.merchant-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 /* Footer */
 footer {
   border-top: 1px solid var(--border);
