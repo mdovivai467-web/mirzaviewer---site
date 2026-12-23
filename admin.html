@@ -65,14 +65,17 @@
               <label style="display:block;font-size:0.84rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;" data-en="Approval Mode" data-bn="অ্যাপ্রুভাল মোড">Approval Mode</label>
               <div class="mode-switch">
                 <button type="button" class="mode-pill active" id="modeManualBtn" data-mode="MANUAL" data-en="MANUAL (Review TrxID)" data-bn="MANUAL (চেক করে অ্যাপ্রুভ)">MANUAL (Review TrxID)</button>
-                <button type="button" class="mode-pill" id="modeAutoBtn" data-mode="AUTO" data-en="AUTO (Auto-Approve TrxID)" data-bn="AUTO (স্বয়ংক্রিয় অ্যাপ্রুভ)">AUTO (Auto-Approve TrxID)</button>
+                <button type="button" class="mode-pill" id="modeAutoBtn" data-mode="AUTO" data-en="AUTO (Smart Verification)" data-bn="AUTO (স্মার্ট যাচাই ও অ্যাপ্রুভ)">AUTO (Smart Verification)</button>
               </div>
+              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;" data-en="Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically." data-bn="স্মার্ট AUTO মোড ভুয়া/ডামি ফোন নম্বর, ভুল বা নকল TrxID এবং ডুপ্লিকেট TrxID স্বয়ংক্রিয়ভাবে Reject করে দেয়।">
+                Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically.
+              </p>
             </div>
 
             <div class="form-grid-3">
               <div class="field">
-                <label for="cfgMinTrxLen" data-en="Auto-Approve Min TrxID Length" data-bn="অটো-অ্যাপ্রুভ ন্যূনতম TrxID দৈর্ঘ্য">Auto-Approve Min TrxID Length</label>
-                <input id="cfgMinTrxLen" type="number" min="3" max="32" value="6" />
+                <label for="cfgMinTrxLen" data-en="Auto-Approve Min TrxID Length (min 6)" data-bn="অটো-অ্যাপ্রুভ ন্যূনতম TrxID দৈর্ঘ্য (সর্বনিম্ন ৬)">Auto-Approve Min TrxID Length (min 6)</label>
+                <input id="cfgMinTrxLen" type="number" min="6" max="32" value="6" />
               </div>
               <div class="field">
                 <label for="cfgSupportEmail" data-en="Support Email" data-bn="সাপোর্ট ইমেইল">Support Email</label>
@@ -92,6 +95,17 @@
               <div class="field">
                 <label for="cfgRocket" data-en="Rocket Number" data-bn="রকেট নম্বর">Rocket Number</label>
                 <input id="cfgRocket" type="text" maxlength="32" placeholder="019XXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="cfgBkashMerchantUrl" data-en="bKash Merchant Page URL (Optional, https://...)" data-bn="bKash মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">bKash Merchant Page URL (Optional, https://...)</label>
+                <input id="cfgBkashMerchantUrl" type="url" maxlength="300" placeholder="https://shop.bkash.com/..." />
+              </div>
+              <div class="field">
+                <label for="cfgNagadMerchantUrl" data-en="Nagad Merchant Page URL (Optional, https://...)" data-bn="Nagad মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">Nagad Merchant Page URL (Optional, https://...)</label>
+                <input id="cfgNagadMerchantUrl" type="url" maxlength="300" placeholder="https://..." />
               </div>
             </div>
 
@@ -143,8 +157,8 @@
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
             <div>
               <h3 style="margin-bottom:4px;" data-en="2. Premium Packs &amp; Price Customizer" data-bn="২. প্রিমিয়াম প্যাক ও প্রাইস কাস্টমাইজার">2. Premium Packs &amp; Price Customizer</h3>
-              <p data-en="Edit prices of existing packs, toggle visibility, or add brand-new custom Premium packs." data-bn="আগের প্যাকের দাম বদলান, কাস্টমাইজ করুন বা একদম নতুন প্রিমিয়াম প্যাক যোগ করুন।">
-                Edit prices of existing packs, toggle visibility, or add brand-new custom Premium packs.
+              <p data-en="Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs." data-bn="মূল প্রাইস ও ডিসকাউন্ট % লিখুন (USD অটো হিসাব হবে) এবং সার্চ করে ট্যাপেই কাস্টম প্যাকে ফিচার যোগ করুন।">
+                Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs.
               </p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -176,20 +190,37 @@
 
             <div class="form-grid-3">
               <div class="field">
-                <label for="packPriceBdt" data-en="Price BDT (৳)" data-bn="মূল্য টাকায় (৳)">Price BDT (৳)</label>
-                <input id="packPriceBdt" type="number" min="0" max="1000000" required value="149" />
+                <label for="packMainBdt" data-en="Main Price BDT (৳)" data-bn="মেইন প্রাইস টাকায় (৳)">Main Price BDT (৳)</label>
+                <input id="packMainBdt" type="number" min="0" max="1000000" value="149" />
               </div>
               <div class="field">
-                <label for="packPriceUsd" data-en="Price USD ($)" data-bn="মূল্য ডলারে ($)">Price USD ($)</label>
-                <input id="packPriceUsd" type="text" maxlength="24" required value="$1.99" />
+                <label for="packDiscountPct" data-en="Discount (%)" data-bn="ডিসকাউন্ট (%)">Discount (%)</label>
+                <input id="packDiscountPct" type="number" min="0" max="95" value="0" />
+              </div>
+              <div class="field">
+                <label for="packPriceBdt" data-en="Offer / Final Price BDT (৳)" data-bn="অফার / ফাইনাল প্রাইস (৳)">Offer / Final Price BDT (৳)</label>
+                <input id="packPriceBdt" type="number" min="0" max="1000000" required value="149" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="field">
+                <label for="packPriceUsd" data-en="Auto Price USD ($)" data-bn="অটো USD মূল্য ($)">Auto Price USD ($)</label>
+                <input id="packPriceUsd" type="text" maxlength="24" required value="$1.24" />
               </div>
               <div class="field">
                 <label for="packDays" data-en="Duration Days (0 = Lifetime)" data-bn="মেয়াদ দিন (0 = লাইফটাইম)">Duration Days (0 = Lifetime)</label>
                 <input id="packDays" type="number" min="0" max="3650" required value="30" />
               </div>
+              <div class="field">
+                <label for="packSortOrder" data-en="Sort Order" data-bn="ক্রম (Order)">Sort Order</label>
+                <input id="packSortOrder" type="number" min="0" max="1000" value="1" />
+              </div>
             </div>
 
-            <div class="form-grid-3">
+            <div id="packDiscountPreview" class="discount-preview hidden"></div>
+
+            <div class="form-grid-2">
               <div class="field">
                 <label for="packPeriodEn" data-en="Period Label (EN)" data-bn="সময় লেবেল (EN)">Period Label (EN)</label>
                 <input id="packPeriodEn" type="text" maxlength="40" required value="/ month" />
@@ -197,10 +228,6 @@
               <div class="field">
                 <label for="packPeriodBn" data-en="Period Label (বাংলা)" data-bn="সময় লেবেল (বাংলা)">Period Label (বাংলা)</label>
                 <input id="packPeriodBn" type="text" maxlength="40" required value="/ মাস" />
-              </div>
-              <div class="field">
-                <label for="packSortOrder" data-en="Sort Order" data-bn="ক্রম (Order)">Sort Order</label>
-                <input id="packSortOrder" type="number" min="0" max="1000" value="1" />
               </div>
             </div>
 
@@ -213,6 +240,14 @@
                 <label for="packBadgeBn" data-en="Badge (বাংলা, ঐচ্ছিক)" data-bn="ব্যাজ (বাংলা, ঐচ্ছিক)">Badge (বাংলা, ঐচ্ছিক)</label>
                 <input id="packBadgeBn" type="text" maxlength="40" placeholder="সর্বাধিক জনপ্রিয়" />
               </div>
+            </div>
+
+            <div class="feature-picker-box">
+              <div class="field">
+                <label for="packFeatureSearch" data-en="Search feature &amp; tap to add to custom pack" data-bn="ফিচার খুঁজুন ও ট্যাপ করে কাস্টম প্যাকে যোগ করুন">Search feature &amp; tap to add to custom pack</label>
+                <input id="packFeatureSearch" type="search" maxlength="80" placeholder="Search camera, mic, screen, Google Photos, lock..." />
+              </div>
+              <div id="packFeatureChips" class="feature-chips"></div>
             </div>
 
             <div class="form-grid-2">
@@ -247,31 +282,61 @@
         <!-- 3. 24/7 Instant Voucher Codes -->
         <div class="card card-static">
           <h3 data-en="3. 24/7 Instant Activation / Voucher Codes" data-bn="৩. ২৪/৭ অটো অ্যাক্টিভেশন / ভাউচার কোড">3. 24/7 Instant Activation / Voucher Codes</h3>
-          <p style="margin-bottom:14px;" data-en="Generate voucher codes for any pack so users can unlock Premium instantly 24/7 inside the Android app or website." data-bn="যেকোনো প্যাকের জন্য ভাউচার কোড তৈরি করুন, যাতে ইউজাররা ২৪/৭ অ্যাপ বা ওয়েবসাইটে কোড বসিয়েই সাথে সাথে অটো-আনলক করতে পারে।">
-            Generate voucher codes for any pack so users can unlock Premium instantly 24/7 inside the Android app or website.
+          <p style="margin-bottom:14px;" data-en="Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click." data-bn="কতগুলো কোড বানাবেন ও প্রতি কোড কতজন ইউজ করতে পারবে তা সিলেক্ট করে এক ক্লিকেই অটো-জেনারেট করুন।">
+            Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click.
           </p>
 
           <form id="voucherForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
             <div class="form-grid-3">
               <div class="field">
-                <label for="voucherCode" data-en="Voucher Code (min 4 chars)" data-bn="ভাউচার কোড (কমপক্ষে ৪ অক্ষর)">Voucher Code (min 4 chars)</label>
-                <input id="voucherCode" type="text" maxlength="32" placeholder="MIRZA2026" />
-              </div>
-              <div class="field">
                 <label for="voucherPlanSelect" data-en="Target Premium Pack" data-bn="টার্গেট প্রিমিয়াম প্যাক">Target Premium Pack</label>
                 <select id="voucherPlanSelect"></select>
               </div>
               <div class="field">
-                <label for="voucherMaxUses" data-en="Max Uses" data-bn="সর্বোচ্চ ব্যবহার সংখ্যা">Max Uses</label>
+                <label for="voucherQty" data-en="How Many Codes (1–50)" data-bn="কতটি কোড (১–৫০)">How Many Codes (1–50)</label>
+                <input id="voucherQty" type="number" min="1" max="50" value="1" />
+              </div>
+              <div class="field">
+                <label for="voucherMaxUses" data-en="Max Users Per Code" data-bn="প্রতি কোড সর্বোচ্চ ইউজ">Max Users Per Code</label>
                 <input id="voucherMaxUses" type="number" min="1" max="10000" value="1" />
               </div>
             </div>
-            <div class="field">
-              <label for="voucherNote" data-en="Note (Optional)" data-bn="নোট (ঐচ্ছিক)">Note (Optional)</label>
-              <input id="voucherNote" type="text" maxlength="160" placeholder="Customer promo or bKash order note" />
+
+            <div class="form-grid-2">
+              <div>
+                <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Code Quantity:" data-bn="দ্রুত কোড সংখ্যা:">Quick Code Quantity:</span>
+                <div class="qty-chips" id="voucherQtyChips">
+                  <button type="button" class="qty-chip active" data-qty="1">1</button>
+                  <button type="button" class="qty-chip" data-qty="5">5</button>
+                  <button type="button" class="qty-chip" data-qty="10">10</button>
+                  <button type="button" class="qty-chip" data-qty="20">20</button>
+                </div>
+              </div>
+              <div>
+                <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Max Users:" data-bn="দ্রুত ইউজার লিমিট:">Quick Max Users:</span>
+                <div class="qty-chips" id="voucherUsesChips">
+                  <button type="button" class="qty-chip active" data-uses="1">1</button>
+                  <button type="button" class="qty-chip" data-uses="5">5</button>
+                  <button type="button" class="qty-chip" data-uses="10">10</button>
+                  <button type="button" class="qty-chip" data-uses="50">50</button>
+                  <button type="button" class="qty-chip" data-uses="100">100</button>
+                </div>
+              </div>
             </div>
-            <div>
-              <button type="submit" class="btn btn-emerald" data-en="Create Voucher Code" data-bn="ভাউচার কোড তৈরি করুন">Create Voucher Code</button>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="voucherCode" data-en="Prefix or Custom Code (Optional for Auto-Gen)" data-bn="প্রিফিক্স / কাস্টম কোড (অটো-জেনারেটে ঐচ্ছিক)">Prefix or Custom Code (Optional for Auto-Gen)</label>
+                <input id="voucherCode" type="text" maxlength="32" placeholder="MIRZA" />
+              </div>
+              <div class="field">
+                <label for="voucherNote" data-en="Note (Optional)" data-bn="নোট (ঐচ্ছিক)">Note (Optional)</label>
+                <input id="voucherNote" type="text" maxlength="160" placeholder="Customer promo or bKash order note" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" id="autoGenVoucherBtn" class="btn btn-primary" data-en="Auto Generate Voucher(s)" data-bn="অটো জেনারেট করুন">Auto Generate Voucher(s)</button>
+              <button type="submit" class="btn btn-emerald" data-en="Create Custom Code" data-bn="কাস্টম কোড তৈরি">Create Custom Code</button>
             </div>
           </form>
 
