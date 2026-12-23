@@ -108,13 +108,14 @@
               <button type="submit" class="btn btn-emerald" data-en="Activate Voucher Now" data-bn="কোড অ্যাক্টিভেট করুন">Activate Voucher Now</button>
             </div>
           </form>
+          <div id="userVoucherFeedback" class="form-feedback hidden" style="margin-top:12px;"></div>
         </div>
 
         <!-- Submit Payment TrxID -->
         <div class="card card-static">
           <h3 data-en="Submit Payment TrxID for Premium" data-bn="Premium-এর জন্য পেমেন্ট TrxID সাবমিট করুন">Submit Payment TrxID for Premium</h3>
-          <p style="margin-bottom:14px;" data-en="Select a pack, send payment to the number above, and submit your Transaction ID." data-bn="প্যাক বেছে নিয়ে উপরের নম্বরে পেমেন্ট করুন এবং আপনার Transaction ID নিচে সাবমিট করুন।">
-            Select a pack, send payment to the number above, and submit your Transaction ID.
+          <p style="margin-bottom:14px;" data-en="Select a pack, pay via Merchant Checkout or copy the number above, and submit your 11-digit BD number &amp; real Transaction ID." data-bn="প্যাক বেছে নিয়ে মার্চেন্ট পেজ বা উপরের নম্বরে পেমেন্ট করুন এবং আপনার ১১ ডিজিট নম্বর ও সঠিক Transaction ID সাবমিট করুন।">
+            Select a pack, pay via Merchant Checkout or copy the number above, and submit your 11-digit BD number &amp; real Transaction ID.
           </p>
           <form id="userUpgradeForm" class="admin-stack" style="gap:14px;">
             <div class="form-grid-2">
@@ -132,16 +133,20 @@
                 </select>
               </div>
             </div>
+            <div id="merchantPayBtnRow" class="merchant-cta-row hidden">
+              <a id="merchantPayBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-en="Open Merchant Checkout Page" data-bn="মার্চেন্ট পেমেন্ট পেজ খুলুন">Open Merchant Checkout Page</a>
+            </div>
             <div class="form-grid-2">
               <div class="field">
                 <label for="userTrxId" data-en="Transaction ID (TrxID)" data-bn="ট্রানজেকশন আইডি (TrxID)">Transaction ID (TrxID)</label>
                 <input id="userTrxId" type="text" maxlength="80" required placeholder="e.g. BL9K38XP12" />
               </div>
               <div class="field">
-                <label for="userSenderPhone" data-en="Sender Number (Optional)" data-bn="প্রেরকের নম্বর (ঐচ্ছিক)">Sender Number (Optional)</label>
-                <input id="userSenderPhone" type="text" maxlength="32" placeholder="01XXXXXXXXX" />
+                <label id="userSenderPhoneLabel" for="userSenderPhone" data-en="Sender Number (Required, 013–019)" data-bn="প্রেরকের নম্বর (আবশ্যক, ১১ ডিজিট)">Sender Number (Required, 013–019)</label>
+                <input id="userSenderPhone" type="text" maxlength="32" placeholder="017XXXXXXXX" />
               </div>
             </div>
+            <div id="userUpgradeFeedback" class="form-feedback hidden"></div>
             <div>
               <button type="submit" class="btn btn-primary" data-en="Submit Upgrade Request" data-bn="আপগ্রেড রিকোয়েস্ট পাঠান">Submit Upgrade Request</button>
             </div>
