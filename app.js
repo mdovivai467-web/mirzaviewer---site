@@ -183,8 +183,11 @@ let userListeners = [];
 let adminRequests = [];
 let adminVouchers = [];
 let adminEntitlements = [];
+let adminUsers = [];
+let adminUsersLoadError = false;
 let adminListeners = [];
 let autoApprovedSessionIds = new Set();
+const STORAGE_ADMIN_TAB_KEY = "mirza_admin_active_tab";
 
 function effectivePlans() {
   const list = hasRemotePlans && remotePlans.length > 0 ? remotePlans : DEFAULT_PLANS;
@@ -491,6 +494,8 @@ function applyLanguage(lang) {
     renderAdminVouchersList();
     renderAdminRequestsList();
     renderAdminEntitlementsList();
+    renderAdminUserDirectories();
+    updateAdminNavCounts();
   }
 }
 
@@ -1073,8 +1078,31 @@ function bindAccountPageEvents() {
 
     populateAccountPlanSelect();
     updateMerchantPayCta();
+    ensureWebUserProfile(user);
     startUserAccountStreams(user);
   });
+}
+
+async function ensureWebUserProfile(user) {
+  if (!user || !user.uid) return;
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const snap = await getDoc(userRef);
+    if (!snap.exists()) {
+      const displayName = String(user.displayName || user.email?.split("@")[0] || "MirzaViewer User").trim().slice(0, 80) || "MirzaViewer User";
+      await setDoc(userRef, {
+        userId: user.uid,
+        displayName,
+        email: String(user.email || "").trim().slice(0, 160),
+        preferredLanguage: currentLang === "bn" ? "bn" : "en",
+        retentionDays: 7,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+  } catch (err) {
+    console.warn("ensureWebUserProfile:", err?.message || err);
+  }
 }
 
 /* ========================= OWNER ADMIN CONSOLE (admin.html) ========================= */
@@ -1609,6 +1637,283 @@ function renderAdminEntitlementsList() {
   });
 }
 
+function setActiveAdminSection(sectionId) {
+  const panels = document.querySelectorAll("[data-admin-panel]");
+  const navBtns = document.querySelectorAll("[data-admin-target]");
+  if (panels.length === 0) return;
+
+  const valid = Array.from(panels).some((p) => p.dataset.adminPanel === sectionId);
+  const target = valid ? sectionId : "section-config";
+
+  panels.forEach((panel) => {
+    panel.classList.toggle("hidden", panel.dataset.adminPanel !== target);
+  });
+  navBtns.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.adminTarget === target);
+  });
+
+  try {
+    sessionStorage.setItem(STORAGE_ADMIN_TAB_KEY, target);
+  } catch (_e) {}
+}
+
+function getMergedUsersDirectory() {
+  const now = Date.now();
+  const map = new Map();
+
+  const ensureEntry = (uid) => {
+    const cleanUid = String(uid || "").trim();
+    if (!cleanUid) return null;
+    if (!map.has(cleanUid)) {
+      map.set(cleanUid, {
+        uid: cleanUid,
+        email: "",
+        displayName: "",
+        createdSec: 0,
+        updatedSec: 0,
+        ent: null,
+        isPremiumActive: false,
+        isExpired: false,
+        statusKind: "FREE"
+      });
+    }
+    return map.get(cleanUid);
+  };
+
+  adminUsers.forEach((u) => {
+    const entry = ensureEntry(u.userId || u.id);
+    if (!entry) return;
+    if (u.email) entry.email = String(u.email).trim();
+    if (u.displayName) entry.displayName = String(u.displayName).trim();
+    entry.createdSec = Math.max(entry.createdSec, Number(u.createdAt?.seconds || 0));
+    entry.updatedSec = Math.max(entry.updatedSec, Number(u.updatedAt?.seconds || 0));
+  });
+
+  adminEntitlements.forEach((ent) => {
+    const entry = ensureEntry(ent.userId);
+    if (!entry) return;
+    if (!entry.email && ent.email) entry.email = String(ent.email).trim();
+    entry.ent = ent;
+    entry.updatedSec = Math.max(entry.updatedSec, Number(ent.updatedAt?.seconds || 0));
+  });
+
+  adminRequests.forEach((req) => {
+    const entry = ensureEntry(req.userId);
+    if (!entry) return;
+    if (!entry.email && req.userEmail) entry.email = String(req.userEmail).trim();
+    if (!entry.displayName && req.userDisplayName) entry.displayName = String(req.userDisplayName).trim();
+    entry.createdSec = Math.max(entry.createdSec, Number(req.createdAt?.seconds || 0));
+  });
+
+  const list = Array.from(map.values()).map((entry) => {
+    const ent = entry.ent;
+    const exp = Number(ent?.expiresAtEpochMs || 0);
+    const isPremiumActive = Boolean(
+      ent &&
+      ent.active === true &&
+      ent.planTier === "PREMIUM" &&
+      (exp === 0 || exp > now)
+    );
+    const isExpired = Boolean(!isPremiumActive && ent && ent.planTier === "PREMIUM" && exp > 0 && exp <= now);
+    const statusKind = isPremiumActive ? "ACTIVE" : isExpired ? "EXPIRED" : "FREE";
+    return {
+      ...entry,
+      isPremiumActive,
+      isExpired,
+      statusKind
+    };
+  });
+
+  list.sort((a, b) => {
+    const rank = { ACTIVE: 0, EXPIRED: 1, FREE: 2 };
+    if (rank[a.statusKind] !== rank[b.statusKind]) return rank[a.statusKind] - rank[b.statusKind];
+    if (b.updatedSec !== a.updatedSec) return b.updatedSec - a.updatedSec;
+    if (b.createdSec !== a.createdSec) return b.createdSec - a.createdSec;
+    return (a.email || a.uid).localeCompare(b.email || b.uid);
+  });
+
+  return list;
+}
+
+function updateAdminNavCounts() {
+  const dir = getMergedUsersDirectory();
+  const activeCount = dir.filter((u) => u.isPremiumActive).length;
+  const inactiveCount = dir.length - activeCount;
+  const pendingReqCount = adminRequests.filter((r) => r.status === "PENDING").length;
+
+  const setBadge = (id, count, alert = false) => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.textContent = String(count);
+    node.classList.toggle("has-alert", Boolean(alert && count > 0));
+  };
+
+  setBadge("navCountPacks", effectivePlans().length);
+  setBadge("navCountVouchers", adminVouchers.length);
+  setBadge("navCountRequests", pendingReqCount > 0 ? pendingReqCount : adminRequests.length, pendingReqCount > 0);
+  setBadge("navCountUsersAll", dir.length);
+  setBadge("navCountUsersActive", activeCount);
+  setBadge("navCountUsersInactive", inactiveCount);
+}
+
+function renderDirectoryListInto(containerId, items, emptyEn, emptyBn) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const isBn = currentLang === "bn";
+  container.innerHTML = "";
+
+  if (adminUsersLoadError && adminUsers.length === 0 && containerId === "adminUsersAllList") {
+    const notice = el(
+      "div",
+      "badge-status warn",
+      isBn
+        ? "নোট: শুধুমাত্র পেমেন্ট/প্রো অ্যাকাউন্টগুলো দেখাচ্ছে — সব ফ্রি ইউজার দেখতে Firestore rules ডিপ্লয় প্রয়োজন।"
+        : "Note: Showing users from entitlements & requests — deploy updated Firestore rules to include every Free app profile."
+    );
+    notice.style.padding = "10px 14px";
+    notice.style.borderRadius = "12px";
+    container.appendChild(notice);
+  }
+
+  if (items.length === 0) {
+    const emptyEl = el("p", "", isBn ? emptyBn : emptyEn);
+    emptyEl.style.color = "var(--text-muted)";
+    container.appendChild(emptyEl);
+    return;
+  }
+
+  items.forEach((u) => {
+    const row = el("div", "admin-row-card");
+    const info = el("div");
+    const primaryLabel = u.displayName && u.email
+      ? `${u.displayName} (${u.email})`
+      : (u.email || u.displayName || u.uid);
+
+    const title = el("strong", "", `${primaryLabel} `);
+    const badgeCls = u.statusKind === "ACTIVE" ? "ok" : u.statusKind === "EXPIRED" ? "danger" : "info";
+    const badgeText = u.statusKind === "ACTIVE"
+      ? (isBn ? "PRO সক্রিয়" : "PRO ACTIVE")
+      : u.statusKind === "EXPIRED"
+        ? (isBn ? "মেয়াদ শেষ" : "EXPIRED")
+        : (isBn ? "ফ্রি" : "FREE");
+    title.appendChild(el("span", `badge-status ${badgeCls}`, badgeText));
+    info.appendChild(title);
+
+    const ent = u.ent;
+    const exp = Number(ent?.expiresAtEpochMs || 0);
+    let planSummary = isBn ? "ফ্রি প্ল্যান (প্রিমিয়াম নেই)" : "Free Plan (No active Premium)";
+    if (u.isPremiumActive && ent) {
+      const expStr = exp <= 0
+        ? (isBn ? "লাইফটাইম" : "Lifetime")
+        : `${isBn ? "মেয়াদ:" : "Expires:"} ${new Date(exp).toLocaleDateString()}`;
+      planSummary = `${ent.planName || ent.planCycle || "PREMIUM"} • ${expStr}`;
+    } else if (u.isExpired && ent) {
+      planSummary = `${ent.planName || ent.planCycle || "PREMIUM"} • ${isBn ? "মেয়াদ শেষ:" : "Expired:"} ${new Date(exp).toLocaleDateString()}`;
+    }
+
+    const sub1 = el("div", "", planSummary);
+    sub1.style.color = "var(--text-muted)";
+    sub1.style.fontSize = "0.86rem";
+    info.appendChild(sub1);
+
+    const sub2 = el("div", "", `UID: ${u.uid}${ent?.activatedByCode ? ` • Voucher: ${ent.activatedByCode}` : ""}${ent?.note ? ` • ${ent.note}` : ""}`);
+    sub2.style.color = "var(--text-muted)";
+    sub2.style.fontSize = "0.8rem";
+    info.appendChild(sub2);
+    row.appendChild(info);
+
+    const actions = el("div", "admin-row-actions");
+
+    const copyBtn = el("button", "btn btn-outline btn-sm", isBn ? "UID কপি" : "Copy UID");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(u.uid);
+        showToast(isBn ? `UID কপি হয়েছে: ${u.uid}` : `Copied UID: ${u.uid}`);
+      } catch (_e) {
+        showToast(u.uid);
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    const manageBtn = el("button", "btn btn-primary btn-sm", u.isPremiumActive ? (isBn ? "প্যাক পরিবর্তন" : "Edit Plan") : (isBn ? "Premium দিন" : "Activate Pro"));
+    manageBtn.type = "button";
+    manageBtn.addEventListener("click", () => {
+      const uidEl = document.getElementById("directUid");
+      const emailEl = document.getElementById("directEmail");
+      if (uidEl) uidEl.value = u.uid;
+      if (emailEl) emailEl.value = u.email || "";
+      setActiveAdminSection("section-direct");
+      document.getElementById("directUidForm")?.scrollIntoView({ behavior: "smooth" });
+    });
+    actions.appendChild(manageBtn);
+
+    if (u.isPremiumActive) {
+      const revokeBtn = el("button", "btn btn-crimson btn-sm", isBn ? "বাতিল" : "Revoke");
+      revokeBtn.type = "button";
+      revokeBtn.addEventListener("click", async () => {
+        try {
+          await grantEntitlementToUser(u.uid, u.email, false, "FREE", "Free Plan", 0, "Revoked by Owner");
+          showToast(isBn ? `${u.email || u.uid}-কে Free করা হয়েছে` : `Revoked ${u.email || u.uid}`);
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+      actions.appendChild(revokeBtn);
+    }
+
+    row.appendChild(actions);
+    container.appendChild(row);
+  });
+}
+
+function renderAdminUserDirectories() {
+  const dir = getMergedUsersDirectory();
+  const activeUsers = dir.filter((u) => u.isPremiumActive);
+  const inactiveUsers = dir.filter((u) => !u.isPremiumActive);
+  const isBn = currentLang === "bn";
+
+  const summaryStrip = document.getElementById("usersAllSummaryStrip");
+  if (summaryStrip) {
+    summaryStrip.innerHTML = "";
+    summaryStrip.appendChild(el("span", "admin-stat-pill", isBn ? `মোট ইউজার: ${dir.length}` : `Total Users: ${dir.length}`));
+    summaryStrip.appendChild(el("span", "admin-stat-pill", isBn ? `সক্রিয় প্রিমিয়াম: ${activeUsers.length}` : `Active Premium: ${activeUsers.length}`));
+    summaryStrip.appendChild(el("span", "admin-stat-pill", isBn ? `ফ্রি / নন-অ্যাক্টিভ: ${inactiveUsers.length}` : `Not Active / Free: ${inactiveUsers.length}`));
+  }
+
+  const filterList = (list, searchInputId) => {
+    const q = String(document.getElementById(searchInputId)?.value || "").trim().toLowerCase();
+    if (!q) return list;
+    return list.filter((u) =>
+      u.uid.toLowerCase().includes(q) ||
+      (u.email && u.email.toLowerCase().includes(q)) ||
+      (u.displayName && u.displayName.toLowerCase().includes(q)) ||
+      (u.ent?.planName && String(u.ent.planName).toLowerCase().includes(q)) ||
+      (u.ent?.planCycle && String(u.ent.planCycle).toLowerCase().includes(q))
+    );
+  };
+
+  renderDirectoryListInto(
+    "adminUsersAllList",
+    filterList(dir, "usersAllSearch"),
+    "No users found.",
+    "কোনো ইউজার পাওয়া যায়নি।"
+  );
+  renderDirectoryListInto(
+    "adminUsersActiveList",
+    filterList(activeUsers, "usersActiveSearch"),
+    "No active Premium plan users yet.",
+    "বর্তমানে কোনো সক্রিয় প্রিমিয়াম ইউজার নেই।"
+  );
+  renderDirectoryListInto(
+    "adminUsersInactiveList",
+    filterList(inactiveUsers, "usersInactiveSearch"),
+    "No Free / inactive users found.",
+    "কোনো ফ্রি বা নন-অ্যাক্টিভ ইউজার পাওয়া যায়নি।"
+  );
+  updateAdminNavCounts();
+}
+
 function startAdminDashboardStreams() {
   detachAdminListeners();
 
@@ -1619,6 +1924,7 @@ function startAdminDashboardStreams() {
         .map((d) => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3) || ((b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)));
       renderAdminRequestsList();
+      renderAdminUserDirectories();
       maybeRunWebAutoApproval();
     })
   );
@@ -1629,6 +1935,7 @@ function startAdminDashboardStreams() {
         .map((d) => ({ ...d.data(), code: d.data().code || d.id }))
         .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       renderAdminVouchersList();
+      updateAdminNavCounts();
     })
   );
 
@@ -1638,7 +1945,24 @@ function startAdminDashboardStreams() {
         .map((d) => ({ ...d.data(), userId: d.data().userId || d.id }))
         .sort((a, b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
       renderAdminEntitlementsList();
+      renderAdminUserDirectories();
     })
+  );
+
+  adminListeners.push(
+    onSnapshot(
+      collection(db, "users"),
+      (snap) => {
+        adminUsersLoadError = false;
+        adminUsers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAdminUserDirectories();
+      },
+      (err) => {
+        adminUsersLoadError = true;
+        console.warn("Admin users list listener:", err?.message || err);
+        renderAdminUserDirectories();
+      }
+    )
   );
 }
 
@@ -1646,6 +1970,23 @@ function bindAdminPageEvents() {
   const logoutBtn = document.getElementById("adminLogoutBtn");
   const dashboard = document.getElementById("adminDashboard");
   const emailLabel = document.getElementById("adminSignedInEmail");
+
+  document.querySelectorAll("[data-admin-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setActiveAdminSection(btn.dataset.adminTarget);
+      document.querySelector(".admin-main-pane")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  ["usersAllSearch", "usersActiveSearch", "usersInactiveSearch"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", renderAdminUserDirectories);
+  });
+
+  let initialTab = "section-config";
+  try {
+    initialTab = sessionStorage.getItem(STORAGE_ADMIN_TAB_KEY) || "section-config";
+  } catch (_e) {}
+  setActiveAdminSection(initialTab);
 
   logoutBtn?.addEventListener("click", async () => {
     detachAdminListeners();
@@ -1670,6 +2011,7 @@ function bindAdminPageEvents() {
     fillConfigForm(currentConfig);
     populatePackSelects();
     renderAdminPacksList();
+    renderAdminUserDirectories();
     startAdminDashboardStreams();
   });
 

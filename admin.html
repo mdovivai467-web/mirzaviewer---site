@@ -61,344 +61,474 @@
         </div>
       </div>
 
-      <div class="admin-stack">
-        <!-- 1. Approval Mode + Payment Numbers + Free Plan Limits -->
-        <div class="card card-static">
-          <h3 data-en="1. Approval Mode, Payment Numbers &amp; Free Plan Limits" data-bn="১. অ্যাপ্রুভাল মোড, পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট">1. Approval Mode, Payment Numbers &amp; Free Plan Limits</h3>
-          <p style="margin-bottom:14px;" data-en="Switch between MANUAL review or AUTO approval. Payment numbers and Free limits sync automatically to both Android App and Website." data-bn="MANUAL বা AUTO অ্যাপ্রুভাল মোড বেছে নিন। পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট সরাসরি অ্যান্ড্রয়েড অ্যাপ ও ওয়েবসাইটে সিঙ্ক হবে।">
-            Switch between MANUAL review or AUTO approval. Payment numbers and Free limits sync automatically to both Android App and Website.
-          </p>
+      <div class="admin-workspace">
+        <div class="admin-main-pane">
+          <!-- 1. Approval Mode + Payment Numbers + Free Plan Limits -->
+          <div class="card card-static admin-section" data-admin-panel="section-config">
+            <h3 data-en="1. Approval Mode, Payment Numbers &amp; Free Plan Limits" data-bn="১. অ্যাপ্রুভাল মোড, পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট">1. Approval Mode, Payment Numbers &amp; Free Plan Limits</h3>
+            <p style="margin-bottom:14px;" data-en="Switch between MANUAL review or AUTO approval. Payment numbers and Free limits sync automatically to both Android App and Website." data-bn="MANUAL বা AUTO অ্যাপ্রুভাল মোড বেছে নিন। পেমেন্ট নম্বর ও ফ্রি প্ল্যান লিমিট সরাসরি অ্যান্ড্রয়েড অ্যাপ ও ওয়েবসাইটে সিঙ্ক হবে।">
+              Switch between MANUAL review or AUTO approval. Payment numbers and Free limits sync automatically to both Android App and Website.
+            </p>
 
-          <form id="configForm" class="admin-stack" style="gap:16px;">
-            <div>
-              <label style="display:block;font-size:0.84rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;" data-en="Approval Mode" data-bn="অ্যাপ্রুভাল মোড">Approval Mode</label>
-              <div class="mode-switch">
-                <button type="button" class="mode-pill active" id="modeManualBtn" data-mode="MANUAL" data-en="MANUAL (Review TrxID)" data-bn="MANUAL (চেক করে অ্যাপ্রুভ)">MANUAL (Review TrxID)</button>
-                <button type="button" class="mode-pill" id="modeAutoBtn" data-mode="AUTO" data-en="AUTO (Smart Verification)" data-bn="AUTO (স্মার্ট যাচাই ও অ্যাপ্রুভ)">AUTO (Smart Verification)</button>
-              </div>
-              <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;" data-en="Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically." data-bn="স্মার্ট AUTO মোড ভুয়া/ডামি ফোন নম্বর, ভুল বা নকল TrxID এবং ডুপ্লিকেট TrxID স্বয়ংক্রিয়ভাবে Reject করে দেয়।">
-                Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically.
-              </p>
-            </div>
-
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="cfgMinTrxLen" data-en="Auto-Approve Min TrxID Length (min 6)" data-bn="অটো-অ্যাপ্রুভ ন্যূনতম TrxID দৈর্ঘ্য (সর্বনিম্ন ৬)">Auto-Approve Min TrxID Length (min 6)</label>
-                <input id="cfgMinTrxLen" type="number" min="6" max="32" value="6" />
-              </div>
-              <div class="field">
-                <label for="cfgSupportEmail" data-en="Support Email" data-bn="সাপোর্ট ইমেইল">Support Email</label>
-                <input id="cfgSupportEmail" type="email" maxlength="160" placeholder="support@example.com" />
-              </div>
-              <div class="field">
-                <label for="cfgBkash" data-en="bKash Number" data-bn="বিকাশ নম্বর">bKash Number</label>
-                <input id="cfgBkash" type="text" maxlength="32" placeholder="017XXXXXXXX" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="cfgNagad" data-en="Nagad Number" data-bn="নগদ নম্বর">Nagad Number</label>
-                <input id="cfgNagad" type="text" maxlength="32" placeholder="018XXXXXXXX" />
-              </div>
-              <div class="field">
-                <label for="cfgRocket" data-en="Rocket Number" data-bn="রকেট নম্বর">Rocket Number</label>
-                <input id="cfgRocket" type="text" maxlength="32" placeholder="019XXXXXXXX" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="cfgBkashMerchantUrl" data-en="bKash Merchant Page URL (Optional, https://...)" data-bn="bKash মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">bKash Merchant Page URL (Optional, https://...)</label>
-                <input id="cfgBkashMerchantUrl" type="url" maxlength="300" placeholder="https://shop.bkash.com/..." />
-              </div>
-              <div class="field">
-                <label for="cfgNagadMerchantUrl" data-en="Nagad Merchant Page URL (Optional, https://...)" data-bn="Nagad মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">Nagad Merchant Page URL (Optional, https://...)</label>
-                <input id="cfgNagadMerchantUrl" type="url" maxlength="300" placeholder="https://..." />
-              </div>
-            </div>
-
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="cfgFreeCams" data-en="Free Max Cameras" data-bn="ফ্রি ম্যাক্স ক্যামেরা">Free Max Cameras</label>
-                <input id="cfgFreeCams" type="number" min="1" max="10" value="1" />
-              </div>
-              <div class="field">
-                <label for="cfgFreeLive" data-en="Free Live Video (min)" data-bn="ফ্রি লাইভ ভিডিও (মিনিট)">Free Live Video (min)</label>
-                <input id="cfgFreeLive" type="number" min="1" max="240" value="15" />
-              </div>
-              <div class="field">
-                <label for="cfgFreeMic" data-en="Free Mic Preview (min)" data-bn="ফ্রি মাইক প্রিভিউ (মিনিট)">Free Mic Preview (min)</label>
-                <input id="cfgFreeMic" type="number" min="1" max="240" value="10" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="cfgFreeTitleEn" data-en="Free Plan Title (EN)" data-bn="ফ্রি প্ল্যান টাইটেল (EN)">Free Plan Title (EN)</label>
-                <input id="cfgFreeTitleEn" type="text" maxlength="60" value="Free Plan" />
-              </div>
-              <div class="field">
-                <label for="cfgFreeTitleBn" data-en="Free Plan Title (বাংলা)" data-bn="ফ্রি প্ল্যান টাইটেল (বাংলা)">Free Plan Title (বাংলা)</label>
-                <input id="cfgFreeTitleBn" type="text" maxlength="60" value="ফ্রি প্ল্যান" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="cfgFreeFeatEn" data-en="Free Features (EN, one per line)" data-bn="ফ্রি ফিচার (EN, প্রতি লাইনে একটি)">Free Features (EN, one per line)</label>
-                <textarea id="cfgFreeFeatEn" rows="4" maxlength="1200"></textarea>
-              </div>
-              <div class="field">
-                <label for="cfgFreeFeatBn" data-en="Free Features (বাংলা, প্রতি লাইনে একটি)" data-bn="ফ্রি ফিচার (বাংলা, প্রতি লাইনে একটি)">Free Features (বাংলা, প্রতি লাইনে একটি)</label>
-                <textarea id="cfgFreeFeatBn" rows="4" maxlength="1200"></textarea>
-              </div>
-            </div>
-
-            <div>
-              <button type="submit" class="btn btn-primary" data-en="Save Approval &amp; Plan Settings" data-bn="সেটিংস ও লিমিট সেভ করুন">Save Approval &amp; Plan Settings</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- 2. Premium Packs & Price Customizer -->
-        <div class="card card-static">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-            <div>
-              <h3 style="margin-bottom:4px;" data-en="2. Premium Packs &amp; Price Customizer" data-bn="২. প্রিমিয়াম প্যাক ও প্রাইস কাস্টমাইজার">2. Premium Packs &amp; Price Customizer</h3>
-              <p data-en="Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs." data-bn="মূল প্রাইস ও ডিসকাউন্ট % লিখুন (USD অটো হিসাব হবে) এবং সার্চ করে ট্যাপেই কাস্টম প্যাকে ফিচার যোগ করুন।">
-                Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs.
-              </p>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button type="button" id="newPackBtn" class="btn btn-primary btn-sm" data-en="+ Add New Pack" data-bn="+ নতুন প্যাক যোগ">+ Add New Pack</button>
-              <button type="button" id="seedDefaultsBtn" class="btn btn-outline btn-sm" data-en="Seed Default Packs" data-bn="ডিফল্ট প্যাক সিঙ্ক">Seed Default Packs</button>
-            </div>
-          </div>
-
-          <div id="adminPacksList" class="admin-list" style="margin-bottom:20px;"></div>
-
-          <form id="packEditorForm" class="admin-stack" style="gap:14px;border-top:1px solid var(--border);padding-top:18px;">
-            <h4 id="packEditorHeading" style="color:var(--cyan);" data-en="Create / Edit Premium Pack" data-bn="প্রিমিয়াম প্যাক তৈরি / এডিট করুন">Create / Edit Premium Pack</h4>
-            <input type="hidden" id="packPlanId" />
-
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="packCode" data-en="Pack Code (UPPERCASE)" data-bn="প্যাক কোড (UPPERCASE)">Pack Code (UPPERCASE)</label>
-                <input id="packCode" type="text" maxlength="32" required placeholder="WEEKLY_7D" />
-              </div>
-              <div class="field">
-                <label for="packNameEn" data-en="Pack Name (EN)" data-bn="প্যাক নাম (EN)">Pack Name (EN)</label>
-                <input id="packNameEn" type="text" maxlength="60" required placeholder="Weekly Pro" />
-              </div>
-              <div class="field">
-                <label for="packNameBn" data-en="Pack Name (বাংলা)" data-bn="প্যাক নাম (বাংলা)">Pack Name (বাংলা)</label>
-                <input id="packNameBn" type="text" maxlength="60" required placeholder="সাপ্তাহিক প্রো" />
-              </div>
-            </div>
-
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="packMainBdt" data-en="Main Price BDT (৳)" data-bn="মেইন প্রাইস টাকায় (৳)">Main Price BDT (৳)</label>
-                <input id="packMainBdt" type="number" min="0" max="1000000" value="149" />
-              </div>
-              <div class="field">
-                <label for="packDiscountPct" data-en="Discount (%)" data-bn="ডিসকাউন্ট (%)">Discount (%)</label>
-                <input id="packDiscountPct" type="number" min="0" max="95" value="0" />
-              </div>
-              <div class="field">
-                <label for="packPriceBdt" data-en="Offer / Final Price BDT (৳)" data-bn="অফার / ফাইনাল প্রাইস (৳)">Offer / Final Price BDT (৳)</label>
-                <input id="packPriceBdt" type="number" min="0" max="1000000" required value="149" />
-              </div>
-            </div>
-
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="packPriceUsd" data-en="Auto Price USD ($)" data-bn="অটো USD মূল্য ($)">Auto Price USD ($)</label>
-                <input id="packPriceUsd" type="text" maxlength="24" required value="$1.24" />
-              </div>
-              <div class="field">
-                <label for="packDays" data-en="Duration Days (0 = Lifetime)" data-bn="মেয়াদ দিন (0 = লাইফটাইম)">Duration Days (0 = Lifetime)</label>
-                <input id="packDays" type="number" min="0" max="3650" required value="30" />
-              </div>
-              <div class="field">
-                <label for="packSortOrder" data-en="Sort Order" data-bn="ক্রম (Order)">Sort Order</label>
-                <input id="packSortOrder" type="number" min="0" max="1000" value="1" />
-              </div>
-            </div>
-
-            <div id="packDiscountPreview" class="discount-preview hidden"></div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="packPeriodEn" data-en="Period Label (EN)" data-bn="সময় লেবেল (EN)">Period Label (EN)</label>
-                <input id="packPeriodEn" type="text" maxlength="40" required value="/ month" />
-              </div>
-              <div class="field">
-                <label for="packPeriodBn" data-en="Period Label (বাংলা)" data-bn="সময় লেবেল (বাংলা)">Period Label (বাংলা)</label>
-                <input id="packPeriodBn" type="text" maxlength="40" required value="/ মাস" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="packBadgeEn" data-en="Badge (EN, Optional)" data-bn="ব্যাজ (EN, ঐচ্ছিক)">Badge (EN, Optional)</label>
-                <input id="packBadgeEn" type="text" maxlength="40" placeholder="MOST POPULAR • SAVE 33%" />
-              </div>
-              <div class="field">
-                <label for="packBadgeBn" data-en="Badge (বাংলা, ঐচ্ছিক)" data-bn="ব্যাজ (বাংলা, ঐচ্ছিক)">Badge (বাংলা, ঐচ্ছিক)</label>
-                <input id="packBadgeBn" type="text" maxlength="40" placeholder="সর্বাধিক জনপ্রিয়" />
-              </div>
-            </div>
-
-            <div class="feature-picker-box">
-              <div class="field">
-                <label for="packFeatureSearch" data-en="Search feature &amp; tap to add to custom pack" data-bn="ফিচার খুঁজুন ও ট্যাপ করে কাস্টম প্যাকে যোগ করুন">Search feature &amp; tap to add to custom pack</label>
-                <input id="packFeatureSearch" type="search" maxlength="80" placeholder="Search camera, mic, screen, Google Photos, lock..." />
-              </div>
-              <div id="packFeatureChips" class="feature-chips"></div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="packFeaturesEn" data-en="Pack Features (EN, one per line)" data-bn="প্যাকের সুবিধা (EN, প্রতি লাইনে একটি)">Pack Features (EN, one per line)</label>
-                <textarea id="packFeaturesEn" rows="4" maxlength="1200"></textarea>
-              </div>
-              <div class="field">
-                <label for="packFeaturesBn" data-en="Pack Features (বাংলা, প্রতি লাইনে একটি)" data-bn="প্যাকের সুবিধা (বাংলা, প্রতি লাইনে একটি)">Pack Features (বাংলা, প্রতি লাইনে একটি)</label>
-                <textarea id="packFeaturesBn" rows="4" maxlength="1200"></textarea>
-              </div>
-            </div>
-
-            <div class="checkbox-row">
-              <label class="checkbox-label">
-                <input id="packActive" type="checkbox" checked />
-                <span data-en="Active (Visible to Users)" data-bn="সক্রিয় (ইউজারদের দেখাবে)">Active (Visible to Users)</span>
-              </label>
-              <label class="checkbox-label">
-                <input id="packFeatured" type="checkbox" />
-                <span data-en="Featured / Highlighted Card" data-bn="ফিচার্ড / পপুলার কার্ড">Featured / Highlighted Card</span>
-              </label>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="submit" class="btn btn-primary" data-en="Save Pack to Cloud" data-bn="ক্লাউডে প্যাক সেভ করুন">Save Pack to Cloud</button>
-              <button type="button" id="resetPackFormBtn" class="btn btn-outline" data-en="Reset Form" data-bn="ফর্ম রিসেট">Reset Form</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- 3. 24/7 Instant Voucher Codes -->
-        <div class="card card-static">
-          <h3 data-en="3. 24/7 Instant Activation / Voucher Codes" data-bn="৩. ২৪/৭ অটো অ্যাক্টিভেশন / ভাউচার কোড">3. 24/7 Instant Activation / Voucher Codes</h3>
-          <p style="margin-bottom:14px;" data-en="Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click." data-bn="কতগুলো কোড বানাবেন ও প্রতি কোড কতজন ইউজ করতে পারবে তা সিলেক্ট করে এক ক্লিকেই অটো-জেনারেট করুন।">
-            Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click.
-          </p>
-
-          <form id="voucherForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="voucherPlanSelect" data-en="Target Premium Pack" data-bn="টার্গেট প্রিমিয়াম প্যাক">Target Premium Pack</label>
-                <select id="voucherPlanSelect"></select>
-              </div>
-              <div class="field">
-                <label for="voucherQty" data-en="How Many Codes (1–50)" data-bn="কতটি কোড (১–৫০)">How Many Codes (1–50)</label>
-                <input id="voucherQty" type="number" min="1" max="50" value="1" />
-              </div>
-              <div class="field">
-                <label for="voucherMaxUses" data-en="Max Users Per Code" data-bn="প্রতি কোড সর্বোচ্চ ইউজ">Max Users Per Code</label>
-                <input id="voucherMaxUses" type="number" min="1" max="10000" value="1" />
-              </div>
-            </div>
-
-            <div class="form-grid-2">
+            <form id="configForm" class="admin-stack" style="gap:16px;">
               <div>
-                <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Code Quantity:" data-bn="দ্রুত কোড সংখ্যা:">Quick Code Quantity:</span>
-                <div class="qty-chips" id="voucherQtyChips">
-                  <button type="button" class="qty-chip active" data-qty="1">1</button>
-                  <button type="button" class="qty-chip" data-qty="5">5</button>
-                  <button type="button" class="qty-chip" data-qty="10">10</button>
-                  <button type="button" class="qty-chip" data-qty="20">20</button>
+                <label style="display:block;font-size:0.84rem;font-weight:600;color:var(--text-muted);margin-bottom:8px;" data-en="Approval Mode" data-bn="অ্যাপ্রুভাল মোড">Approval Mode</label>
+                <div class="mode-switch">
+                  <button type="button" class="mode-pill active" id="modeManualBtn" data-mode="MANUAL" data-en="MANUAL (Review TrxID)" data-bn="MANUAL (চেক করে অ্যাপ্রুভ)">MANUAL (Review TrxID)</button>
+                  <button type="button" class="mode-pill" id="modeAutoBtn" data-mode="AUTO" data-en="AUTO (Smart Verification)" data-bn="AUTO (স্মার্ট যাচাই ও অ্যাপ্রুভ)">AUTO (Smart Verification)</button>
+                </div>
+                <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;" data-en="Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically." data-bn="স্মার্ট AUTO মোড ভুয়া/ডামি ফোন নম্বর, ভুল বা নকল TrxID এবং ডুপ্লিকেট TrxID স্বয়ংক্রিয়ভাবে Reject করে দেয়।">
+                  Smart AUTO rejects dummy/fake BD phone numbers, invalid/repeated TrxIDs, and duplicate TrxIDs automatically.
+                </p>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="cfgMinTrxLen" data-en="Auto-Approve Min TrxID Length (min 6)" data-bn="অটো-অ্যাপ্রুভ ন্যূনতম TrxID দৈর্ঘ্য (সর্বনিম্ন ৬)">Auto-Approve Min TrxID Length (min 6)</label>
+                  <input id="cfgMinTrxLen" type="number" min="6" max="32" value="6" />
+                </div>
+                <div class="field">
+                  <label for="cfgSupportEmail" data-en="Support Email" data-bn="সাপোর্ট ইমেইল">Support Email</label>
+                  <input id="cfgSupportEmail" type="email" maxlength="160" placeholder="support@example.com" />
+                </div>
+                <div class="field">
+                  <label for="cfgBkash" data-en="bKash Number" data-bn="বিকাশ নম্বর">bKash Number</label>
+                  <input id="cfgBkash" type="text" maxlength="32" placeholder="017XXXXXXXX" />
                 </div>
               </div>
-              <div>
-                <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Max Users:" data-bn="দ্রুত ইউজার লিমিট:">Quick Max Users:</span>
-                <div class="qty-chips" id="voucherUsesChips">
-                  <button type="button" class="qty-chip active" data-uses="1">1</button>
-                  <button type="button" class="qty-chip" data-uses="5">5</button>
-                  <button type="button" class="qty-chip" data-uses="10">10</button>
-                  <button type="button" class="qty-chip" data-uses="50">50</button>
-                  <button type="button" class="qty-chip" data-uses="100">100</button>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cfgNagad" data-en="Nagad Number" data-bn="নগদ নম্বর">Nagad Number</label>
+                  <input id="cfgNagad" type="text" maxlength="32" placeholder="018XXXXXXXX" />
+                </div>
+                <div class="field">
+                  <label for="cfgRocket" data-en="Rocket Number" data-bn="রকেট নম্বর">Rocket Number</label>
+                  <input id="cfgRocket" type="text" maxlength="32" placeholder="019XXXXXXXX" />
                 </div>
               </div>
-            </div>
 
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="voucherCode" data-en="Prefix or Custom Code (Optional for Auto-Gen)" data-bn="প্রিফিক্স / কাস্টম কোড (অটো-জেনারেটে ঐচ্ছিক)">Prefix or Custom Code (Optional for Auto-Gen)</label>
-                <input id="voucherCode" type="text" maxlength="32" placeholder="MIRZA" />
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cfgBkashMerchantUrl" data-en="bKash Merchant Page URL (Optional, https://...)" data-bn="bKash মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">bKash Merchant Page URL (Optional, https://...)</label>
+                  <input id="cfgBkashMerchantUrl" type="url" maxlength="300" placeholder="https://shop.bkash.com/..." />
+                </div>
+                <div class="field">
+                  <label for="cfgNagadMerchantUrl" data-en="Nagad Merchant Page URL (Optional, https://...)" data-bn="Nagad মার্চেন্ট পেমেন্ট লিংক (ঐচ্ছিক, https://...)">Nagad Merchant Page URL (Optional, https://...)</label>
+                  <input id="cfgNagadMerchantUrl" type="url" maxlength="300" placeholder="https://..." />
+                </div>
               </div>
-              <div class="field">
-                <label for="voucherNote" data-en="Note (Optional)" data-bn="নোট (ঐচ্ছিক)">Note (Optional)</label>
-                <input id="voucherNote" type="text" maxlength="160" placeholder="Customer promo or bKash order note" />
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="cfgFreeCams" data-en="Free Max Cameras" data-bn="ফ্রি ম্যাক্স ক্যামেরা">Free Max Cameras</label>
+                  <input id="cfgFreeCams" type="number" min="1" max="10" value="1" />
+                </div>
+                <div class="field">
+                  <label for="cfgFreeLive" data-en="Free Live Video (min)" data-bn="ফ্রি লাইভ ভিডিও (মিনিট)">Free Live Video (min)</label>
+                  <input id="cfgFreeLive" type="number" min="1" max="240" value="15" />
+                </div>
+                <div class="field">
+                  <label for="cfgFreeMic" data-en="Free Mic Preview (min)" data-bn="ফ্রি মাইক প্রিভিউ (মিনিট)">Free Mic Preview (min)</label>
+                  <input id="cfgFreeMic" type="number" min="1" max="240" value="10" />
+                </div>
               </div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="button" id="autoGenVoucherBtn" class="btn btn-primary" data-en="Auto Generate Voucher(s)" data-bn="অটো জেনারেট করুন">Auto Generate Voucher(s)</button>
-              <button type="submit" class="btn btn-emerald" data-en="Create Custom Code" data-bn="কাস্টম কোড তৈরি">Create Custom Code</button>
-            </div>
-          </form>
 
-          <div id="adminVouchersList" class="admin-list"></div>
-        </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cfgFreeTitleEn" data-en="Free Plan Title (EN)" data-bn="ফ্রি প্ল্যান টাইটেল (EN)">Free Plan Title (EN)</label>
+                  <input id="cfgFreeTitleEn" type="text" maxlength="60" value="Free Plan" />
+                </div>
+                <div class="field">
+                  <label for="cfgFreeTitleBn" data-en="Free Plan Title (বাংলা)" data-bn="ফ্রি প্ল্যান টাইটেল (বাংলা)">Free Plan Title (বাংলা)</label>
+                  <input id="cfgFreeTitleBn" type="text" maxlength="60" value="ফ্রি প্ল্যান" />
+                </div>
+              </div>
 
-        <!-- 4. User Payment Requests -->
-        <div class="card card-static">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-            <div>
-              <h3 style="margin-bottom:4px;" data-en="4. User Payment Requests" data-bn="৪. ইউজার পেমেন্ট রিকোয়েস্ট">4. User Payment Requests</h3>
-              <p id="adminPendingSummary" data-en="Review incoming bKash / Nagad / Rocket / Direct TrxID requests." data-bn="ইউজারদের পাঠানো bKash / Nagad / Rocket / Direct TrxID রিকোয়েস্ট যাচাই ও অ্যাপ্রুভ করুন।">
-                Review incoming bKash / Nagad / Rocket / Direct TrxID requests.
-              </p>
-            </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="cfgFreeFeatEn" data-en="Free Features (EN, one per line)" data-bn="ফ্রি ফিচার (EN, প্রতি লাইনে একটি)">Free Features (EN, one per line)</label>
+                  <textarea id="cfgFreeFeatEn" rows="4" maxlength="1200"></textarea>
+                </div>
+                <div class="field">
+                  <label for="cfgFreeFeatBn" data-en="Free Features (বাংলা, প্রতি লাইনে একটি)" data-bn="ফ্রি ফিচার (বাংলা, প্রতি লাইনে একটি)">Free Features (বাংলা, প্রতি লাইনে একটি)</label>
+                  <textarea id="cfgFreeFeatBn" rows="4" maxlength="1200"></textarea>
+                </div>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary" data-en="Save Approval &amp; Plan Settings" data-bn="সেটিংস ও লিমিট সেভ করুন">Save Approval &amp; Plan Settings</button>
+              </div>
+            </form>
           </div>
-          <div id="adminRequestsList" class="admin-list"></div>
+
+          <!-- 2. Premium Packs & Price Customizer -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-packs">
+            <div class="admin-section-header">
+              <div>
+                <h3 style="margin-bottom:4px;" data-en="2. Premium Packs &amp; Price Customizer" data-bn="২. প্রিমিয়াম প্যাক ও প্রাইস কাস্টমাইজার">2. Premium Packs &amp; Price Customizer</h3>
+                <p data-en="Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs." data-bn="মূল প্রাইস ও ডিসকাউন্ট % লিখুন (USD অটো হিসাব হবে) এবং সার্চ করে ট্যাপেই কাস্টম প্যাকে ফিচার যোগ করুন।">
+                  Edit prices, set discounts (auto BDT to USD), search &amp; tap features to build custom packs.
+                </p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" id="newPackBtn" class="btn btn-primary btn-sm" data-en="+ Add New Pack" data-bn="+ নতুন প্যাক যোগ">+ Add New Pack</button>
+                <button type="button" id="seedDefaultsBtn" class="btn btn-outline btn-sm" data-en="Seed Default Packs" data-bn="ডিফল্ট প্যাক সিঙ্ক">Seed Default Packs</button>
+              </div>
+            </div>
+
+            <div id="adminPacksList" class="admin-list" style="margin-bottom:20px;"></div>
+
+            <form id="packEditorForm" class="admin-stack" style="gap:14px;border-top:1px solid var(--border);padding-top:18px;">
+              <h4 id="packEditorHeading" style="color:var(--cyan);" data-en="Create / Edit Premium Pack" data-bn="প্রিমিয়াম প্যাক তৈরি / এডিট করুন">Create / Edit Premium Pack</h4>
+              <input type="hidden" id="packPlanId" />
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="packCode" data-en="Pack Code (UPPERCASE)" data-bn="প্যাক কোড (UPPERCASE)">Pack Code (UPPERCASE)</label>
+                  <input id="packCode" type="text" maxlength="32" required placeholder="WEEKLY_7D" />
+                </div>
+                <div class="field">
+                  <label for="packNameEn" data-en="Pack Name (EN)" data-bn="প্যাক নাম (EN)">Pack Name (EN)</label>
+                  <input id="packNameEn" type="text" maxlength="60" required placeholder="Weekly Pro" />
+                </div>
+                <div class="field">
+                  <label for="packNameBn" data-en="Pack Name (বাংলা)" data-bn="প্যাক নাম (বাংলা)">Pack Name (বাংলা)</label>
+                  <input id="packNameBn" type="text" maxlength="60" required placeholder="সাপ্তাহিক প্রো" />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="packMainBdt" data-en="Main Price BDT (৳)" data-bn="মেইন প্রাইস টাকায় (৳)">Main Price BDT (৳)</label>
+                  <input id="packMainBdt" type="number" min="0" max="1000000" value="149" />
+                </div>
+                <div class="field">
+                  <label for="packDiscountPct" data-en="Discount (%)" data-bn="ডিসকাউন্ট (%)">Discount (%)</label>
+                  <input id="packDiscountPct" type="number" min="0" max="95" value="0" />
+                </div>
+                <div class="field">
+                  <label for="packPriceBdt" data-en="Offer / Final Price BDT (৳)" data-bn="অফার / ফাইনাল প্রাইস (৳)">Offer / Final Price BDT (৳)</label>
+                  <input id="packPriceBdt" type="number" min="0" max="1000000" required value="149" />
+                </div>
+              </div>
+
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="packPriceUsd" data-en="Auto Price USD ($)" data-bn="অটো USD মূল্য ($)">Auto Price USD ($)</label>
+                  <input id="packPriceUsd" type="text" maxlength="24" required value="$1.24" />
+                </div>
+                <div class="field">
+                  <label for="packDays" data-en="Duration Days (0 = Lifetime)" data-bn="মেয়াদ দিন (0 = লাইফটাইম)">Duration Days (0 = Lifetime)</label>
+                  <input id="packDays" type="number" min="0" max="3650" required value="30" />
+                </div>
+                <div class="field">
+                  <label for="packSortOrder" data-en="Sort Order" data-bn="ক্রম (Order)">Sort Order</label>
+                  <input id="packSortOrder" type="number" min="0" max="1000" value="1" />
+                </div>
+              </div>
+
+              <div id="packDiscountPreview" class="discount-preview hidden"></div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="packPeriodEn" data-en="Period Label (EN)" data-bn="সময় লেবেল (EN)">Period Label (EN)</label>
+                  <input id="packPeriodEn" type="text" maxlength="40" required value="/ month" />
+                </div>
+                <div class="field">
+                  <label for="packPeriodBn" data-en="Period Label (বাংলা)" data-bn="সময় লেবেল (বাংলা)">Period Label (বাংলা)</label>
+                  <input id="packPeriodBn" type="text" maxlength="40" required value="/ মাস" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="packBadgeEn" data-en="Badge (EN, Optional)" data-bn="ব্যাজ (EN, ঐচ্ছিক)">Badge (EN, Optional)</label>
+                  <input id="packBadgeEn" type="text" maxlength="40" placeholder="MOST POPULAR • SAVE 33%" />
+                </div>
+                <div class="field">
+                  <label for="packBadgeBn" data-en="Badge (বাংলা, ঐচ্ছিক)" data-bn="ব্যাজ (বাংলা, ঐচ্ছিক)">Badge (বাংলা, ঐচ্ছিক)</label>
+                  <input id="packBadgeBn" type="text" maxlength="40" placeholder="সর্বাধিক জনপ্রিয়" />
+                </div>
+              </div>
+
+              <div class="feature-picker-box">
+                <div class="field">
+                  <label for="packFeatureSearch" data-en="Search feature &amp; tap to add to custom pack" data-bn="ফিচার খুঁজুন ও ট্যাপ করে কাস্টম প্যাকে যোগ করুন">Search feature &amp; tap to add to custom pack</label>
+                  <input id="packFeatureSearch" type="search" maxlength="80" placeholder="Search camera, mic, screen, Google Photos, lock..." />
+                </div>
+                <div id="packFeatureChips" class="feature-chips"></div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="packFeaturesEn" data-en="Pack Features (EN, one per line)" data-bn="প্যাকের সুবিধা (EN, প্রতি লাইনে একটি)">Pack Features (EN, one per line)</label>
+                  <textarea id="packFeaturesEn" rows="4" maxlength="1200"></textarea>
+                </div>
+                <div class="field">
+                  <label for="packFeaturesBn" data-en="Pack Features (বাংলা, প্রতি লাইনে একটি)" data-bn="প্যাকের সুবিধা (বাংলা, প্রতি লাইনে একটি)">Pack Features (বাংলা, প্রতি লাইনে একটি)</label>
+                  <textarea id="packFeaturesBn" rows="4" maxlength="1200"></textarea>
+                </div>
+              </div>
+
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input id="packActive" type="checkbox" checked />
+                  <span data-en="Active (Visible to Users)" data-bn="সক্রিয় (ইউজারদের দেখাবে)">Active (Visible to Users)</span>
+                </label>
+                <label class="checkbox-label">
+                  <input id="packFeatured" type="checkbox" />
+                  <span data-en="Featured / Highlighted Card" data-bn="ফিচার্ড / পপুলার কার্ড">Featured / Highlighted Card</span>
+                </label>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="submit" class="btn btn-primary" data-en="Save Pack to Cloud" data-bn="ক্লাউডে প্যাক সেভ করুন">Save Pack to Cloud</button>
+                <button type="button" id="resetPackFormBtn" class="btn btn-outline" data-en="Reset Form" data-bn="ফর্ম রিসেট">Reset Form</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3. 24/7 Instant Voucher Codes -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-vouchers">
+            <h3 data-en="3. 24/7 Instant Activation / Voucher Codes" data-bn="৩. ২৪/৭ অটো অ্যাক্টিভেশন / ভাউচার কোড">3. 24/7 Instant Activation / Voucher Codes</h3>
+            <p style="margin-bottom:14px;" data-en="Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click." data-bn="কতগুলো কোড বানাবেন ও প্রতি কোড কতজন ইউজ করতে পারবে তা সিলেক্ট করে এক ক্লিকেই অটো-জেনারেট করুন।">
+              Select pack, how many codes to generate, and max uses per code — then Auto-Generate unique voucher codes in one click.
+            </p>
+
+            <form id="voucherForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="voucherPlanSelect" data-en="Target Premium Pack" data-bn="টার্গেট প্রিমিয়াম প্যাক">Target Premium Pack</label>
+                  <select id="voucherPlanSelect"></select>
+                </div>
+                <div class="field">
+                  <label for="voucherQty" data-en="How Many Codes (1–50)" data-bn="কতটি কোড (১–৫০)">How Many Codes (1–50)</label>
+                  <input id="voucherQty" type="number" min="1" max="50" value="1" />
+                </div>
+                <div class="field">
+                  <label for="voucherMaxUses" data-en="Max Users Per Code" data-bn="প্রতি কোড সর্বোচ্চ ইউজ">Max Users Per Code</label>
+                  <input id="voucherMaxUses" type="number" min="1" max="10000" value="1" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div>
+                  <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Code Quantity:" data-bn="দ্রুত কোড সংখ্যা:">Quick Code Quantity:</span>
+                  <div class="qty-chips" id="voucherQtyChips">
+                    <button type="button" class="qty-chip active" data-qty="1">1</button>
+                    <button type="button" class="qty-chip" data-qty="5">5</button>
+                    <button type="button" class="qty-chip" data-qty="10">10</button>
+                    <button type="button" class="qty-chip" data-qty="20">20</button>
+                  </div>
+                </div>
+                <div>
+                  <span style="display:block;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" data-en="Quick Max Users:" data-bn="দ্রুত ইউজার লিমিট:">Quick Max Users:</span>
+                  <div class="qty-chips" id="voucherUsesChips">
+                    <button type="button" class="qty-chip active" data-uses="1">1</button>
+                    <button type="button" class="qty-chip" data-uses="5">5</button>
+                    <button type="button" class="qty-chip" data-uses="10">10</button>
+                    <button type="button" class="qty-chip" data-uses="50">50</button>
+                    <button type="button" class="qty-chip" data-uses="100">100</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="voucherCode" data-en="Prefix or Custom Code (Optional for Auto-Gen)" data-bn="প্রিফিক্স / কাস্টম কোড (অটো-জেনারেটে ঐচ্ছিক)">Prefix or Custom Code (Optional for Auto-Gen)</label>
+                  <input id="voucherCode" type="text" maxlength="32" placeholder="MIRZA" />
+                </div>
+                <div class="field">
+                  <label for="voucherNote" data-en="Note (Optional)" data-bn="নোট (ঐচ্ছিক)">Note (Optional)</label>
+                  <input id="voucherNote" type="text" maxlength="160" placeholder="Customer promo or bKash order note" />
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" id="autoGenVoucherBtn" class="btn btn-primary" data-en="Auto Generate Voucher(s)" data-bn="অটো জেনারেট করুন">Auto Generate Voucher(s)</button>
+                <button type="submit" class="btn btn-emerald" data-en="Create Custom Code" data-bn="কাস্টম কোড তৈরি">Create Custom Code</button>
+              </div>
+            </form>
+
+            <div id="adminVouchersList" class="admin-list"></div>
+          </div>
+
+          <!-- 4. User Payment Requests -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-requests">
+            <div class="admin-section-header">
+              <div>
+                <h3 style="margin-bottom:4px;" data-en="4. User Payment Requests" data-bn="৪. ইউজার পেমেন্ট রিকোয়েস্ট">4. User Payment Requests</h3>
+                <p id="adminPendingSummary" data-en="Review incoming bKash / Nagad / Rocket / Direct TrxID requests." data-bn="ইউজারদের পাঠানো bKash / Nagad / Rocket / Direct TrxID রিকোয়েস্ট যাচাই ও অ্যাপ্রুভ করুন।">
+                  Review incoming bKash / Nagad / Rocket / Direct TrxID requests.
+                </p>
+              </div>
+            </div>
+            <div id="adminRequestsList" class="admin-list"></div>
+          </div>
+
+          <!-- 5. All Users List -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-users-all">
+            <div class="admin-section-header">
+              <div>
+                <h3 style="margin-bottom:4px;" data-en="5. All Users List" data-bn="৫. সকল ইউজার তালিকা (User List)">5. All Users List</h3>
+                <p data-en="Complete directory of registered users synced from App &amp; Website accounts with live plan status." data-bn="অ্যাপ ও ওয়েবসাইটে লগইন করা সকল ইউজারের তালিকা এবং তাদের বর্তমান প্ল্যানের অবস্থা।">
+                  Complete directory of registered users synced from App &amp; Website accounts with live plan status.
+                </p>
+              </div>
+            </div>
+            <div id="usersAllSummaryStrip" class="admin-summary-strip"></div>
+            <div class="admin-search-row">
+              <div class="field">
+                <label for="usersAllSearch" data-en="Search User (Email, Name, or UID)" data-bn="ইউজার খুঁজুন (ইমেইল, নাম বা UID)">Search User (Email, Name, or UID)</label>
+                <input id="usersAllSearch" type="search" maxlength="120" placeholder="Search email, name, or UID..." />
+              </div>
+            </div>
+            <div id="adminUsersAllList" class="admin-list"></div>
+          </div>
+
+          <!-- 6. Active Premium Plan User List -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-users-active">
+            <div class="admin-section-header">
+              <div>
+                <h3 style="margin-bottom:4px;" data-en="6. Active Premium Plan Users" data-bn="৬. সক্রিয় প্রিমিয়াম প্ল্যান ইউজার তালিকা">6. Active Premium Plan Users</h3>
+                <p data-en="Users with an active Paid / Voucher / Admin-granted Premium subscription right now." data-bn="যেসব ইউজারের অ্যাকাউন্টে বর্তমানে প্রিমিয়াম প্ল্যান সক্রিয় (Active) রয়েছে।">
+                  Users with an active Paid / Voucher / Admin-granted Premium subscription right now.
+                </p>
+              </div>
+            </div>
+            <div class="admin-search-row">
+              <div class="field">
+                <label for="usersActiveSearch" data-en="Search Active Premium Users" data-bn="সক্রিয় প্রিমিয়াম ইউজার খুঁজুন">Search Active Premium Users</label>
+                <input id="usersActiveSearch" type="search" maxlength="120" placeholder="Search email, plan, or UID..." />
+              </div>
+            </div>
+            <div id="adminUsersActiveList" class="admin-list"></div>
+          </div>
+
+          <!-- 7. Not Active Premium Plan User List -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-users-inactive">
+            <div class="admin-section-header">
+              <div>
+                <h3 style="margin-bottom:4px;" data-en="7. Not Active Premium Plan Users" data-bn="৭. নন-অ্যাক্টিভ প্রিমিয়াম / ফ্রি ইউজার তালিকা">7. Not Active Premium Plan Users</h3>
+                <p data-en="Users currently on Free plan or whose Premium subscription has expired or been revoked." data-bn="যেসব ইউজার বর্তমানে ফ্রি প্ল্যানে আছেন অথবা যাদের প্রিমিয়াম মেয়াদ শেষ বা বাতিল হয়েছে।">
+                  Users currently on Free plan or whose Premium subscription has expired or been revoked.
+                </p>
+              </div>
+            </div>
+            <div class="admin-search-row">
+              <div class="field">
+                <label for="usersInactiveSearch" data-en="Search Free / Inactive Users" data-bn="ফ্রি / নন-অ্যাক্টিভ ইউজার খুঁজুন">Search Free / Inactive Users</label>
+                <input id="usersInactiveSearch" type="search" maxlength="120" placeholder="Search email, name, or UID..." />
+              </div>
+            </div>
+            <div id="adminUsersInactiveList" class="admin-list"></div>
+          </div>
+
+          <!-- 8. Direct UID Entitlement & Provisioned Users -->
+          <div class="card card-static admin-section hidden" data-admin-panel="section-direct">
+            <h3 data-en="8. Direct User Activation &amp; Entitlements" data-bn="৮. সরাসরি UID অ্যাক্টিভেশন ও প্ল্যান নিয়ন্ত্রণ">8. Direct User Activation &amp; Entitlements</h3>
+            <p style="margin-bottom:14px;" data-en="Manually grant or revoke Premium access for any Account UID." data-bn="যেকোনো Account UID-এর জন্য সরাসরি Premium চালু বা বাতিল করুন।">
+              Manually grant or revoke Premium access for any Account UID.
+            </p>
+
+            <form id="directUidForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
+              <div class="form-grid-3">
+                <div class="field">
+                  <label for="directUid" data-en="Target User UID" data-bn="ইউজার UID">Target User UID</label>
+                  <input id="directUid" type="text" maxlength="128" required placeholder="Paste Firebase UID" />
+                </div>
+                <div class="field">
+                  <label for="directEmail" data-en="Target Email (Optional)" data-bn="ইউজার ইমেইল (ঐচ্ছিক)">Target Email (Optional)</label>
+                  <input id="directEmail" type="email" maxlength="160" placeholder="user@gmail.com" />
+                </div>
+                <div class="field">
+                  <label for="directPlanSelect" data-en="Select Pack" data-bn="প্যাক নির্বাচন করুন">Select Pack</label>
+                  <select id="directPlanSelect"></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="directNote" data-en="Admin Note (Optional)" data-bn="অ্যাডমিন নোট (ঐচ্ছিক)">Admin Note (Optional)</label>
+                <input id="directNote" type="text" maxlength="240" placeholder="Activated via website admin" />
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="submit" class="btn btn-primary" data-en="Activate Premium" data-bn="Premium চালু করুন">Activate Premium</button>
+                <button type="button" id="directRevokeBtn" class="btn btn-crimson" data-en="Revoke to Free" data-bn="Free-তে নামান">Revoke to Free</button>
+              </div>
+            </form>
+
+            <div id="adminEntitlementsList" class="admin-list"></div>
+          </div>
         </div>
 
-        <!-- 5. Direct UID Entitlement & Provisioned Users -->
-        <div class="card card-static">
-          <h3 data-en="5. Direct User Activation &amp; Provisioned Plans" data-bn="৫. সরাসরি UID অ্যাক্টিভেশন ও ইউজার তালিকা">5. Direct User Activation &amp; Provisioned Plans</h3>
-          <p style="margin-bottom:14px;" data-en="Manually grant or revoke Premium access for any Account UID." data-bn="যেকোনো Account UID-এর জন্য সরাসরি Premium চালু বা বাতিল করুন।">
-            Manually grant or revoke Premium access for any Account UID.
-          </p>
+        <!-- Right-Side Section Navigation List -->
+        <aside class="admin-side-nav" aria-label="Admin Navigation Menu">
+          <div class="card card-static admin-nav-card">
+            <div class="admin-nav-title" data-en="Admin Sections" data-bn="অ্যাডমিন সেকশনসমূহ">Admin Sections</div>
+            <nav class="admin-nav-list" id="adminSideNavList">
+              <button type="button" class="admin-nav-btn active" data-admin-target="section-config">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#9881;&#65039;</span>
+                  <span data-en="Settings &amp; Numbers" data-bn="সেটিংস ও পেমেন্ট নম্বর">Settings &amp; Numbers</span>
+                </span>
+              </button>
 
-          <form id="directUidForm" class="admin-stack" style="gap:14px;margin-bottom:18px;">
-            <div class="form-grid-3">
-              <div class="field">
-                <label for="directUid" data-en="Target User UID" data-bn="ইউজার UID">Target User UID</label>
-                <input id="directUid" type="text" maxlength="128" required placeholder="Paste Firebase UID" />
-              </div>
-              <div class="field">
-                <label for="directEmail" data-en="Target Email (Optional)" data-bn="ইউজার ইমেইল (ঐচ্ছিক)">Target Email (Optional)</label>
-                <input id="directEmail" type="email" maxlength="160" placeholder="user@gmail.com" />
-              </div>
-              <div class="field">
-                <label for="directPlanSelect" data-en="Select Pack" data-bn="প্যাক নির্বাচন করুন">Select Pack</label>
-                <select id="directPlanSelect"></select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="directNote" data-en="Admin Note (Optional)" data-bn="অ্যাডমিন নোট (ঐচ্ছিক)">Admin Note (Optional)</label>
-              <input id="directNote" type="text" maxlength="240" placeholder="Activated via website admin" />
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <button type="submit" class="btn btn-primary" data-en="Activate Premium" data-bn="Premium চালু করুন">Activate Premium</button>
-              <button type="button" id="directRevokeBtn" class="btn btn-crimson" data-en="Revoke to Free" data-bn="Free-তে নামান">Revoke to Free</button>
-            </div>
-          </form>
+              <button type="button" class="admin-nav-btn" data-admin-target="section-packs">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#128179;</span>
+                  <span data-en="Premium Packs" data-bn="প্রিমিয়াম প্যাক">Premium Packs</span>
+                </span>
+                <span class="admin-nav-count" id="navCountPacks">0</span>
+              </button>
 
-          <div id="adminEntitlementsList" class="admin-list"></div>
-        </div>
+              <button type="button" class="admin-nav-btn" data-admin-target="section-vouchers">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#127915;</span>
+                  <span data-en="Voucher Codes" data-bn="ভাউচার কোড">Voucher Codes</span>
+                </span>
+                <span class="admin-nav-count" id="navCountVouchers">0</span>
+              </button>
+
+              <button type="button" class="admin-nav-btn" data-admin-target="section-requests">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#128233;</span>
+                  <span data-en="Payment Requests" data-bn="পেমেন্ট রিকোয়েস্ট">Payment Requests</span>
+                </span>
+                <span class="admin-nav-count" id="navCountRequests">0</span>
+              </button>
+
+              <button type="button" class="admin-nav-btn" data-admin-target="section-users-all">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#128101;</span>
+                  <span data-en="User List" data-bn="ইউজার তালিকা">User List</span>
+                </span>
+                <span class="admin-nav-count" id="navCountUsersAll">0</span>
+              </button>
+
+              <button type="button" class="admin-nav-btn" data-admin-target="section-users-active">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#11088;</span>
+                  <span data-en="Active Premium Users" data-bn="সক্রিয় প্রিমিয়াম ইউজার">Active Premium Users</span>
+                </span>
+                <span class="admin-nav-count" id="navCountUsersActive">0</span>
+              </button>
+
+              <button type="button" class="admin-nav-btn" data-admin-target="section-users-inactive">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#128100;</span>
+                  <span data-en="Not Active Users" data-bn="নন-অ্যাক্টিভ ইউজার">Not Active Users</span>
+                </span>
+                <span class="admin-nav-count" id="navCountUsersInactive">0</span>
+              </button>
+
+              <button type="button" class="admin-nav-btn" data-admin-target="section-direct">
+                <span class="admin-nav-label">
+                  <span class="admin-nav-icon">&#9889;</span>
+                  <span data-en="Direct UID Activate" data-bn="সরাসরি UID অ্যাক্টিভ">Direct UID Activate</span>
+                </span>
+              </button>
+            </nav>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
