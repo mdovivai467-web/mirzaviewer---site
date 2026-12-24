@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Console — MirzaViewer Web Dashboard</title>
+  <meta name="description" content="Control your paired Android phones and Windows 10/11 PCs securely from any browser with live screen, webcam, microphone, mouse/keyboard, files, and system controls." />
+  <meta name="application-name" content="MirzaViewer" />
+  <meta name="theme-color" content="#070d17" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("mirza_site_theme") === "light" ? "light" : "dark");</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="console">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="MirzaViewer Home">
+        <img src="favicon-192x192.png" alt="MirzaViewer Logo" class="brand-logo" width="36" height="36" onerror="this.onerror=null;this.src='favicon.svg';" />
+        <span>Mirza<span class="accent">Viewer</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-en="Home" data-bn="হোম">Home</a>
+        <a href="console.html" class="active-link" data-en="Remote Console" data-bn="রিমোট কনসোল">Remote Console</a>
+        <a href="features.html" data-en="Features" data-bn="ফিচারসমূহ">Features</a>
+        <a href="pricing.html" data-en="Pricing" data-bn="প্ল্যান ও দাম">Pricing</a>
+        <a href="download.html" data-en="Download" data-bn="ডাউনলোড">Download</a>
+        <a href="account.html" data-en="Account" data-bn="অ্যাকাউন্ট">Account</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Dark or Light Mode">&#9728;&#65039;</button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <button type="button" id="consoleTopSignOutBtn" class="btn btn-crimson btn-sm hidden" data-en="Sign Out" data-bn="সাইন আউট">Sign Out</button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-shell">
+    <!-- Auth Gate -->
+    <section id="consoleAuthGate" class="card card-static auth-hero-card">
+      <div>
+        <span class="pill" data-en="PC &amp; MOBILE COMMAND HUB" data-bn="পিসি ও মোবাইল কমান্ড হাব">PC &amp; MOBILE COMMAND HUB</span>
+        <h1 style="font-size:1.8rem;margin-bottom:8px;" data-en="MirzaViewer Web Remote Console" data-bn="MirzaViewer ওয়েব রিমোট কনসোল">MirzaViewer Web Remote Console</h1>
+        <p style="color:var(--text-muted);font-size:0.95rem;" data-en="Sign in with Google to view and control your approved Android phones and Windows 10/11 PCs directly from this browser." data-bn="আপনার অনুমোদিত Android ফোন ও Windows 10/11 পিসি ব্রাউজার থেকেই দেখতে ও নিয়ন্ত্রণ করতে Google দিয়ে লগইন করুন।">
+          Sign in with Google to view and control your approved Android phones and Windows 10/11 PCs directly from this browser.
+        </p>
+      </div>
+      <div id="consoleAuthError" class="badge-status danger hidden" style="justify-content:center;padding:10px 14px;border-radius:12px;"></div>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+        <button type="button" id="consoleGoogleSignInBtn" class="btn btn-primary" data-en="Continue with Google" data-bn="Google দিয়ে লগইন করুন">Continue with Google</button>
+        <a href="download.html" class="btn btn-outline" data-en="Get Windows / Android App" data-bn="Windows / Android অ্যাপ ডাউনলোড">Get Windows / Android App</a>
+      </div>
+    </section>
+
+    <!-- Authenticated Console Shell -->
+    <section id="consoleMain" class="hidden">
+      <!-- Top Bar -->
+      <div class="card card-static console-topbar">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span class="badge-live"><span class="dot-live"></span> <span id="consoleUserBadge" data-en="WEB DASHBOARD" data-bn="ওয়েব ড্যাশবোর্ড">WEB DASHBOARD</span></span>
+            <span id="consolePendingCountPill" class="badge-status warning hidden">0 pending</span>
+          </div>
+          <h2 id="consoleWelcomeTitle" style="margin-top:6px;">My Remote Devices</h2>
+          <p id="consoleUserEmail" style="color:var(--text-muted);font-size:0.88rem;"></p>
+        </div>
+        <div class="console-topbar-actions">
+          <button type="button" id="openPairModalBtn" class="btn btn-primary btn-sm" data-en="+ Pair New Device" data-bn="+ নতুন ডিভাইস যুক্ত করুন">+ Pair New Device</button>
+          <button type="button" id="refreshDevicesBtn" class="btn btn-outline btn-sm" data-en="Refresh" data-bn="রিফ্রেশ">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Pending Owner Approval Requests -->
+      <div id="consoleApprovalsCard" class="card card-static hidden" style="margin-bottom:20px;">
+        <div class="admin-section-header">
+          <div>
+            <h3 data-en="Pending Device Approval Requests" data-bn="অনুমোদনের অপেক্ষায় থাকা ডিভাইস">Pending Device Approval Requests</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);" data-en="Every new controller device requires your explicit approval before accessing live video, screen, audio, files, or system controls." data-bn="প্রতিটি নতুন ডিভাইসকে লাইভ ভিডিও, স্ক্রিন, অডিও, ফাইল বা সিস্টেম কন্ট্রোলের আগে আপনার অনুমোদন নিতে হবে।">
+              Every new controller device requires your explicit approval before accessing live video, screen, audio, files, or system controls.
+            </p>
+          </div>
+        </div>
+        <div id="consoleApprovalsList" class="admin-list"></div>
+      </div>
+
+      <!-- Device Roster View -->
+      <div id="consoleRosterView">
+        <div class="console-filter-bar">
+          <button type="button" class="qty-chip active" data-platform-filter="ALL" data-en="All Devices" data-bn="সব ডিভাইস">All Devices</button>
+          <button type="button" class="qty-chip" data-platform-filter="ANDROID" data-en="Android Phones" data-bn="Android ফোন">Android Phones</button>
+          <button type="button" class="qty-chip" data-platform-filter="WINDOWS" data-en="Windows PCs" data-bn="Windows পিসি">Windows PCs</button>
+        </div>
+
+        <div id="consoleDeviceGrid" class="console-device-grid"></div>
+        <div id="consoleEmptyState" class="card card-static hidden" style="text-align:center;padding:42px 24px;">
+          <div style="font-size:2.4rem;margin-bottom:10px;">&#128187;</div>
+          <h3 data-en="No Devices Connected Yet" data-bn="এখনো কোনো ডিভাইস যুক্ত করা হয়নি">No Devices Connected Yet</h3>
+          <p style="max-width:520px;margin:8px auto 18px;color:var(--text-muted);" data-en="Open MirzaViewer on your Android phone or Windows 10/11 Desktop app, sign in with Google, or click Pair New Device with an 8-character pairing code." data-bn="আপনার Android ফোন বা Windows 10/11 অ্যাপে Google দিয়ে লগইন করুন, অথবা ৮-অক্ষরের পেয়ারিং কোড দিয়ে নতুন ডিভাইস যুক্ত করুন।">
+            Open MirzaViewer on your Android phone or Windows 10/11 Desktop app, sign in with Google, or click Pair New Device with an 8-character pairing code.
+          </p>
+          <button type="button" id="emptyPairBtn" class="btn btn-primary btn-sm" data-en="Enter Pairing Code" data-bn="পেয়ারিং কোড দিন">Enter Pairing Code</button>
+        </div>
+      </div>
+
+      <!-- Active Theater Session View -->
+      <div id="consoleTheaterView" class="hidden">
+        <div class="card card-static console-session-bar">
+          <div class="console-session-title">
+            <button type="button" id="backToRosterBtn" class="btn btn-outline btn-sm" data-en="← Devices" data-bn="← ডিভাইস">← Devices</button>
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong id="activeDeviceName">Device</strong>
+                <span id="activeDevicePlatformBadge" class="badge-status info">ANDROID</span>
+                <span id="activeSessionStateBadge" class="badge-status warning">IDLE</span>
+              </div>
+              <small id="activeDeviceMeta" style="color:var(--text-muted);"></small>
+            </div>
+          </div>
+
+          <div class="console-session-controls">
+            <select id="sessionQualitySelect" class="console-select" aria-label="Stream Quality">
+              <option value="480p">480p</option>
+              <option value="720p" selected>720p HD</option>
+              <option value="1080p">1080p FHD</option>
+            </select>
+            <select id="sessionMonitorSelect" class="console-select hidden" aria-label="Monitor"></select>
+            <button type="button" id="captureKeyboardBtn" class="btn btn-outline btn-sm hidden" data-en="⌨ Capture Keys: OFF" data-bn="⌨ কীবোর্ড: বন্ধ">⌨ Capture Keys: OFF</button>
+            <button type="button" id="takeSnapshotBtn" class="btn btn-outline btn-sm" data-en="Screenshot" data-bn="স্ক্রিনশট">Screenshot</button>
+            <button type="button" id="connectSessionBtn" class="btn btn-emerald btn-sm" data-en="Connect Live" data-bn="লাইভ কানেক্ট">Connect Live</button>
+            <button type="button" id="disconnectSessionBtn" class="btn btn-crimson btn-sm hidden" data-en="Disconnect" data-bn="বিচ্ছিন্ন করুন">Disconnect</button>
+          </div>
+        </div>
+
+        <div class="console-theater-grid">
+          <!-- Video / Canvas Area -->
+          <div class="console-stage-pane">
+            <div class="console-stage-tabs">
+              <button type="button" class="qty-chip active" data-stage-mode="SCREEN" data-en="Live Screen" data-bn="লাইভ স্ক্রিন">Live Screen</button>
+              <button type="button" class="qty-chip" data-stage-mode="CAMERA" data-en="Camera / Webcam" data-bn="ক্যামেরা / ওয়েবক্যাম">Camera / Webcam</button>
+              <button type="button" class="qty-chip" data-stage-mode="FILES" data-en="Files" data-bn="ফাইলসমূহ">Files</button>
+            </div>
+
+            <div id="videoStageBox" class="console-video-box" tabindex="0">
+              <video id="remoteVideoEl" autoplay playsinline></video>
+              <div id="videoOverlayHint" class="console-video-placeholder">
+                <div style="font-size:2.2rem;">&#128249;</div>
+                <strong id="videoStatusHeadline" data-en="Ready to Connect" data-bn="কানেক্ট করার জন্য প্রস্তুত">Ready to Connect</strong>
+                <p id="videoStatusSub" style="max-width:420px;font-size:0.88rem;color:var(--text-muted);" data-en="Click Connect Live to open an encrypted WebRTC session with this approved device." data-bn="এই অনুমোদিত ডিভাইসের সাথে এনক্রিপ্টেড WebRTC সেশন খুলতে লাইভ কানেক্টে ক্লিক করুন।">
+                  Click Connect Live to open an encrypted WebRTC session with this approved device.
+                </p>
+              </div>
+              <div id="dcStatusPill" class="console-dc-pill hidden">DataChannel: —</div>
+            </div>
+
+            <div id="filesStageBox" class="card card-static hidden">
+              <div class="admin-section-header">
+                <h3 data-en="Shared Files &amp; Folders" data-bn="শেয়ার করা ফাইল ও ফোল্ডার">Shared Files &amp; Folders</h3>
+                <button type="button" id="refreshFilesBtn" class="btn btn-outline btn-sm" data-en="Sync List" data-bn="তালিকা রিফ্রেশ">Sync List</button>
+              </div>
+              <div id="filesPathRow" class="admin-search-row hidden">
+                <div class="field">
+                  <label for="pcPathInput" data-en="Shared Folder Path (relative to allowed root)" data-bn="অনুমোদিত ফোল্ডার পাথ">Shared Folder Path (relative to allowed root)</label>
+                  <input id="pcPathInput" type="text" placeholder="Desktop" />
+                </div>
+                <button type="button" id="browsePcPathBtn" class="btn btn-primary btn-sm" data-en="Open Folder" data-bn="ফোল্ডার খুলুন">Open Folder</button>
+              </div>
+              <div id="remoteFilesList" class="admin-list"></div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Controls -->
+          <aside class="console-inspector">
+            <!-- PC System & Input Controls -->
+            <div id="pcControlsCard" class="card card-static hidden">
+              <h3 style="margin-bottom:10px;" data-en="PC Remote Controls" data-bn="পিসি রিমোট কন্ট্রোল">PC Remote Controls</h3>
+              <div class="console-control-stack">
+                <div class="console-audio-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span data-en="System Volume" data-bn="সিস্টেম ভলিউম">System Volume</span>
+                    <strong id="pcVolumeValue">50%</strong>
+                  </div>
+                  <input id="pcVolumeSlider" type="range" min="0" max="100" value="50" />
+                  <div class="console-btn-row">
+                    <button type="button" id="pcApplyVolumeBtn" class="btn btn-outline btn-sm" data-en="Set Volume" data-bn="ভলিউম সেট">Set Volume</button>
+                    <button type="button" id="pcToggleMuteBtn" class="btn btn-outline btn-sm" data-en="Mute / Unmute" data-bn="মিউট / আনমিউট">Mute / Unmute</button>
+                  </div>
+                </div>
+
+                <div class="console-btn-row">
+                  <button type="button" id="pcWebcamStartBtn" class="btn btn-outline btn-sm" data-en="Start Webcam" data-bn="ওয়েবক্যাম চালু">Start Webcam</button>
+                  <button type="button" id="pcWebcamStopBtn" class="btn btn-outline btn-sm" data-en="Stop Webcam" data-bn="ওয়েবক্যাম বন্ধ">Stop Webcam</button>
+                </div>
+
+                <div class="field">
+                  <label for="pcTypeTextInput" data-en="Send Text to PC" data-bn="পিসিতে টেক্সট পাঠান">Send Text to PC</label>
+                  <div style="display:flex;gap:8px;">
+                    <input id="pcTypeTextInput" type="text" maxlength="500" placeholder="Type text..." />
+                    <button type="button" id="pcSendTextBtn" class="btn btn-primary btn-sm" data-en="Send" data-bn="পাঠান">Send</button>
+                  </div>
+                </div>
+
+                <div class="console-hotkey-grid">
+                  <button type="button" class="btn btn-outline btn-sm" data-hotkey="CTRL+C">Ctrl+C</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-hotkey="CTRL+V">Ctrl+V</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-hotkey="ALT+TAB">Alt+Tab</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-hotkey="WIN+D">Win+D</button>
+                </div>
+
+                <div class="console-divider"></div>
+                <div class="console-btn-row">
+                  <button type="button" id="pcLockBtn" class="btn btn-outline btn-sm" data-en="Lock PC" data-bn="পিসি লক করুন">Lock PC</button>
+                  <button type="button" id="pcRestartBtn" class="btn btn-crimson btn-sm" data-en="Restart PC" data-bn="পিসি রিস্টার্ট">Restart PC</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Android Controls -->
+            <div id="androidControlsCard" class="card card-static hidden">
+              <h3 style="margin-bottom:10px;" data-en="Android Remote Controls" data-bn="Android রিমোট কন্ট্রোল">Android Remote Controls</h3>
+              <div class="console-btn-grid">
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="SWITCH_CAMERA" data-en="Switch Lens" data-bn="ক্যামেরা বদল">Switch Lens</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="TOGGLE_FLASH" data-en="Flash / Torch" data-bn="ফ্ল্যাশ">Flash / Torch</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="TOGGLE_MUTE" data-en="Mic Mute" data-bn="মাইক মিউট">Mic Mute</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="TAKE_SCREENSHOT" data-en="Phone Shot" data-bn="স্ক্রিনশট">Phone Shot</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="START_RECORDING" data-en="Start Rec" data-bn="রেকর্ডিং শুরু">Start Rec</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="STOP_RECORDING" data-en="Stop Rec" data-bn="রেকর্ডিং বন্ধ">Stop Rec</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="LOCK_DEVICE" data-en="Lock Phone" data-bn="ফোন লক">Lock Phone</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cam-action="CHECK_STATUS" data-en="Ping Status" data-bn="স্ট্যাটাস চেক">Ping Status</button>
+              </div>
+              <div class="console-divider"></div>
+              <div class="console-hotkey-grid">
+                <button type="button" class="btn btn-outline btn-sm" data-nav-action="BACK" data-en="Back" data-bn="ব্যাক">Back</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nav-action="HOME" data-en="Home" data-bn="হোম">Home</button>
+                <button type="button" class="btn btn-outline btn-sm" data-nav-action="RECENTS" data-en="Recents" data-bn="রিসেন্ট">Recents</button>
+              </div>
+            </div>
+
+            <!-- Permissions Summary -->
+            <div class="card card-static">
+              <h3 style="margin-bottom:8px;" data-en="Session Permissions" data-bn="সেশন অনুমতি">Session Permissions</h3>
+              <div id="sessionPermissionsList" class="console-perm-list"></div>
+              <div id="consoleActionFeedback" class="form-feedback hidden" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- Recent Command Log -->
+            <div class="card card-static">
+              <h3 style="margin-bottom:8px;" data-en="Command Activity" data-bn="কমান্ড লগ">Command Activity</h3>
+              <div id="consoleCommandLog" class="console-log-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pair New Device Modal -->
+  <div id="pairModal" class="console-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pairModalTitle">
+    <div class="card card-static console-modal-card">
+      <div class="admin-section-header">
+        <h3 id="pairModalTitle" data-en="Pair New Device (Phone or PC)" data-bn="নতুন ডিভাইস যুক্ত করুন (ফোন বা পিসি)">Pair New Device (Phone or PC)</h3>
+        <button type="button" id="closePairModalBtn" class="btn btn-outline btn-sm" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;" data-en="Enter the 8-character pairing code shown on the host Android phone or Windows PC. The owner will get an approval popup before access is granted." data-bn="হোস্ট Android ফোন বা Windows পিসিতে দেখানো ৮-অক্ষরের কোডটি লিখুন। অ্যাক্সেসের আগে মালিকের কাছে অনুমোদনের পপআপ যাবে।">
+        Enter the 8-character pairing code shown on the host Android phone or Windows PC. The owner will get an approval popup before access is granted.
+      </p>
+      <form id="pairSubmitForm" class="admin-stack" style="gap:12px;">
+        <div class="field">
+          <label for="pairCodeInput" data-en="8-Character Pairing Code" data-bn="৮-অক্ষরের পেয়ারিং কোড">8-Character Pairing Code</label>
+          <input id="pairCodeInput" type="text" maxlength="8" required placeholder="ABCD2345" style="text-transform:uppercase;letter-spacing:0.14em;font-weight:800;" />
+        </div>
+        <div class="field">
+          <label for="pairDeviceLabelInput" data-en="This Browser Name" data-bn="এই ব্রাউজারের নাম">This Browser Name</label>
+          <input id="pairDeviceLabelInput" type="text" maxlength="80" placeholder="Home Chrome Browser" />
+        </div>
+        <div id="pairModalFeedback" class="form-feedback hidden"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="cancelPairModalBtn" class="btn btn-outline btn-sm" data-en="Cancel" data-bn="বাতিল">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-en="Send Approval Request" data-bn="অনুমোদন রিকোয়েস্ট পাঠান">Send Approval Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (e.g., Restart PC) -->
+  <div id="confirmActionModal" class="console-modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="card card-static console-modal-card">
+      <h3 id="confirmModalTitle" data-en="Confirm Action" data-bn="নিশ্চিত করুন">Confirm Action</h3>
+      <p id="confirmModalText" style="font-size:0.92rem;color:var(--text-muted);margin:10px 0 18px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-outline btn-sm" data-en="Cancel" data-bn="বাতিল">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-crimson btn-sm" data-en="Confirm" data-bn="নিশ্চিত করুন">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="console.js"></script>
+</body>
+</html>
