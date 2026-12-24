@@ -127,6 +127,17 @@ a {
   box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
 }
 
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.22);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
 .brand span.accent {
   color: var(--cyan);
 }

@@ -1991,8 +1991,8 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       showToast(
         currentLang === "bn"
-          ? "GitHub Releases থেকে সর্বশেষ MirzaViewer APK ডাউনলোড পেজ খোলা হচ্ছে..."
-          : "Opening latest MirzaViewer APK release on GitHub..."
+          ? "সর্বশেষ MirzaViewer APK ডাউনলোড শুরু হচ্ছে..."
+          : "Starting latest MirzaViewer APK download..."
       );
     });
   });
