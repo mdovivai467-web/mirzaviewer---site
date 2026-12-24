@@ -2339,6 +2339,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.querySelectorAll("[data-win-download]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showToast(
+        currentLang === "bn"
+          ? "সর্বশেষ MirzaViewer Windows (.exe) ডাউনলোড শুরু হচ্ছে..."
+          : "Starting latest MirzaViewer Windows (.exe) download..."
+      );
+    });
+  });
+
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     updateTopNavAuthUi(user);
